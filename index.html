@@ -387,17 +387,10 @@
             </h1>
 
             <!-- Subtítulo / Mensagem leve para primeiro encontro -->
-            <p id="display-subtitle" class="text-sm sm:text-base font-normal leading-relaxed mb-5"
+            <p id="display-subtitle" class="text-sm sm:text-base font-normal leading-relaxed mb-6"
                style="color: var(--text-secondary);">
                 Prometo pipoca garantida, ótimas teorias pós-créditos e uma boa companhia. O destino está chamando... e aí, topa?
             </p>
-
-            <!-- Badge de detalhes rápidos (Data/Cinema se preenchidos) -->
-            <div id="display-details-badge" class="hidden mb-6 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl text-xs font-semibold border"
-                 style="background: var(--accent-pill); border-color: var(--accent-pill-border); color: #a7f3d0;">
-                <i data-lucide="ticket" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-                <span id="display-details-text"></span>
-            </div>
 
             <!-- Container inicial dos botões -->
             <div id="buttons-dock" class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-2 min-h-[116px] sm:min-h-[68px]">
@@ -421,13 +414,14 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- MODAL DE CELEBRAÇÃO (AO CLICAR EM "COM CERTEZA! 🍿")                 -->
+    <!-- MODAL DE CELEBRAÇÃO + CALENDÁRIO DE DEZEMBRO 2026                     -->
     <!-- ===================================================================== -->
     <div id="celebration-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
         <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 text-center relative animate-pop-in max-h-[92vh] overflow-y-auto modal-scroll">
+            <!-- Linha metálica superior decorativa -->
             <div class="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent"></div>
 
-            <div class="w-16 h-16 mx-auto mb-3.5 rounded-2xl flex items-center justify-center text-4xl border"
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl flex items-center justify-center text-3xl border"
                  style="background: var(--accent-pill); border-color: var(--accent-pill-border);">
                 🎬
             </div>
@@ -437,11 +431,11 @@
             </h2>
 
             <p id="display-success-msg" class="text-sm font-medium leading-relaxed mb-4 text-slate-300">
-                "O destino não espera." Escolha uma data disponível na linha do tempo de Dezembro:
+                "O destino não espera." Escolha ou confirme uma data disponível na linha do tempo de Dezembro:
             </p>
 
             <!-- Resumo do Encontro (Ingresso Digital) -->
-            <div class="mb-4 p-3 rounded-2xl text-left text-xs space-y-1 border"
+            <div class="mb-4 p-3 rounded-2xl text-left text-xs space-y-1.5 border"
                  style="background: rgba(5, 18, 11, 0.65); border-color: rgba(16, 185, 129, 0.25);">
                 <div class="flex items-center justify-between text-emerald-400 font-bold uppercase tracking-wider text-[10px] pb-1 border-b border-emerald-500/20">
                     <span>🎟️ Passe VIP • Primeiro Encontro</span>
@@ -450,6 +444,10 @@
                 <div class="flex items-center justify-between text-slate-200 pt-0.5">
                     <span class="text-slate-400">Filme:</span>
                     <span class="font-bold text-white">Vingadores: Doutor Destino</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-slate-200">
+                    <span class="text-slate-400 shrink-0">Sugestão de quem te convidou:</span>
+                    <span id="summary-suggestion" class="font-semibold text-emerald-300 text-right">19/12 (Sáb) às 19:30</span>
                 </div>
                 <div class="flex items-center justify-between text-slate-200">
                     <span class="text-slate-400">Cinema:</span>
@@ -725,15 +723,29 @@
                 <!-- Data/Horário e Cinema -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label for="input-datetime" class="block text-xs font-bold text-slate-300 mb-1">Data / Horário</label>
-                        <input id="input-datetime" type="text" maxlength="55" placeholder="Ex: Sábado às 19h30"
+                        <label for="input-suggested-day" class="block text-xs font-bold text-slate-300 mb-1">Dia Sugerido (Dezembro)</label>
+                        <select id="input-suggested-day"
                             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-emerald-500">
+                            <option value="18">18/12 (Sexta-feira)</option>
+                            <option value="19" selected>19/12 (Sábado)</option>
+                            <option value="20">20/12 (Domingo)</option>
+                            <option value="21">21/12 (Segunda-feira)</option>
+                            <option value="22">22/12 (Terça-feira)</option>
+                            <option value="23">23/12 (Quarta-feira)</option>
+                            <option value="24">24/12 (Quinta-feira)</option>
+                        </select>
                     </div>
                     <div>
-                        <label for="input-cinema" class="block text-xs font-bold text-slate-300 mb-1">Cinema / Local</label>
-                        <input id="input-cinema" type="text" maxlength="55" placeholder="Ex: Cinemark Shopping"
+                        <label for="input-suggested-time" class="block text-xs font-bold text-slate-300 mb-1">Horário Sugerido</label>
+                        <input id="input-suggested-time" type="text" maxlength="35" placeholder="Ex: 19:30"
                             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-emerald-500">
                     </div>
+                </div>
+
+                <div>
+                    <label for="input-cinema" class="block text-xs font-bold text-slate-300 mb-1">Cinema / Local Sugerido</label>
+                    <input id="input-cinema" type="text" maxlength="55" placeholder="Ex: Cinemark Shopping Taboão / Morumbi"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-emerald-500">
                 </div>
 
                 <!-- WhatsApp -->
@@ -748,11 +760,11 @@
                     <button id="generate-link-btn" type="button"
                         class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-950 flex items-center justify-center gap-2 hover:brightness-110 active:scale-98 transition-all cursor-pointer">
                         <i data-lucide="link" class="w-4 h-4"></i>
-                        <span>Copiar Link Compartilhável</span>
+                        <span>Gerar e Copiar Link Atualizado</span>
                     </button>
 
                     <p class="text-[11px] text-slate-400 text-center">
-                        O botão "Personalizar" nunca aparece no link enviado. Para editar depois, abra seu site com <strong>?editar=1</strong> no final.
+                        Todas as alterações de textos, data, horário e cinema ficam salvas dentro do link gerado acima (sem o botão Personalizar).
                     </p>
 
                     <!-- Caixa com link gerado para visualização/cópia manual -->
@@ -793,15 +805,16 @@
             theme: 'doom',
             title: 'Você está sendo convidada para assistir Vingadores: Doutor Destino! 🎬',
             subtitle: 'Prometo pipoca garantida, ótimas teorias pós-créditos e uma boa companhia. O destino está chamando... e aí, topa?',
-            dateTime: 'A combinar',
+            suggestedDay: 19,
+            suggestedTime: '19:30',
             cinema: 'A definir',
             whatsapp: ''
         };
 
         let currentConfig = { ...defaultConfig };
         let isAdminMode = false;
-        let selectedDay = 19; // Sábado, 19 de Dezembro de 2026
-        let selectedTime = '19:30';
+        let selectedDay = defaultConfig.suggestedDay;
+        let selectedTime = defaultConfig.suggestedTime;
 
         const weekDayNamesDec2026 = {
             18: 'Sexta-feira',
@@ -831,7 +844,7 @@
         let lastDodgeTimestamp = 0;
 
         // =========================================================================
-        // 2. CODIFICAÇÃO E DECODIFICAÇÃO NA URL (COM &view=invite)
+        // 2. CODIFICAÇÃO E DECODIFICAÇÃO NA URL
         // =========================================================================
         function encodeConfigToURL(config) {
             try {
@@ -839,7 +852,8 @@
                     th: config.theme,
                     ti: config.title,
                     su: config.subtitle,
-                    dt: config.dateTime,
+                    sd: config.suggestedDay,
+                    st: config.suggestedTime,
                     cn: config.cinema,
                     wa: config.whatsapp
                 };
@@ -872,14 +886,21 @@
                 const jsonStr = decodeURIComponent(escape(atob(base64)));
                 const parsed = JSON.parse(jsonStr);
 
+                const parsedDay = parseInt(parsed.sd, 10);
+                const validDay = (parsedDay >= 18 && parsedDay <= 24) ? parsedDay : defaultConfig.suggestedDay;
+
                 currentConfig = {
                     theme: parsed.th || defaultConfig.theme,
                     title: parsed.ti || defaultConfig.title,
                     subtitle: parsed.su || defaultConfig.subtitle,
-                    dateTime: parsed.dt || defaultConfig.dateTime,
+                    suggestedDay: validDay,
+                    suggestedTime: parsed.st || defaultConfig.suggestedTime,
                     cinema: parsed.cn || defaultConfig.cinema,
                     whatsapp: parsed.wa || ''
                 };
+
+                selectedDay = currentConfig.suggestedDay;
+                selectedTime = currentConfig.suggestedTime;
             } catch (e) {
                 console.warn("Parâmetros inválidos na URL, usando padrão.", e);
             }
@@ -897,27 +918,27 @@
             document.getElementById('display-title').textContent = currentConfig.title;
             document.getElementById('display-subtitle').textContent = currentConfig.subtitle;
 
-            // Resumo no modal de confirmação
-            const dtText = currentConfig.dateTime && currentConfig.dateTime.trim() !== '' ? currentConfig.dateTime.trim() : 'A combinar';
-            const cnText = currentConfig.cinema && currentConfig.cinema.trim() !== '' ? currentConfig.cinema.trim() : 'A definir';
+            // Sincroniza dia e horário sugeridos com o calendário e os botões
+            selectedDay = currentConfig.suggestedDay;
+            selectedTime = currentConfig.suggestedTime;
 
-            document.getElementById('summary-cinema').textContent = cnText;
-
-            // Badge na tela inicial se data ou cinema já foram definidos
-            const detailsBadge = document.getElementById('display-details-badge');
-            const detailsText = document.getElementById('display-details-text');
-            const hasCustomDate = dtText.toLowerCase() !== 'a combinar';
-            const hasCustomCinema = cnText.toLowerCase() !== 'a definir';
-
-            if (hasCustomDate || hasCustomCinema) {
-                const parts = [];
-                if (hasCustomDate) parts.push(dtText);
-                if (hasCustomCinema) parts.push(cnText);
-                detailsText.textContent = parts.join(' • ');
-                detailsBadge.classList.remove('hidden');
-            } else {
-                detailsBadge.classList.add('hidden');
+            const presetTimes = ['16:30', '19:30', '21:15'];
+            const customInput = document.getElementById('custom-time-input');
+            if (customInput) {
+                if (selectedTime && !presetTimes.includes(selectedTime)) {
+                    customInput.value = selectedTime;
+                } else {
+                    customInput.value = '';
+                }
             }
+
+            // Resumo no modal de confirmação (Segunda Tela)
+            const cnText = currentConfig.cinema && currentConfig.cinema.trim() !== '' ? currentConfig.cinema.trim() : 'A definir';
+            const weekShort = (weekDayNamesDec2026[selectedDay] || '').split('-')[0];
+            const suggestionLabel = `${selectedDay}/12 (${weekShort}) às ${selectedTime}`;
+
+            document.getElementById('summary-suggestion').textContent = suggestionLabel;
+            document.getElementById('summary-cinema').textContent = cnText;
 
             // Exibe o botão de personalizar APENAS se ?editar=1 estiver na URL
             const editorTriggerWrapper = document.getElementById('editor-trigger-wrapper');
@@ -1209,7 +1230,8 @@
         const editorModal = document.getElementById('editor-modal');
         const inputTitle = document.getElementById('input-title');
         const inputSubtitle = document.getElementById('input-subtitle');
-        const inputDateTime = document.getElementById('input-datetime');
+        const inputSuggestedDay = document.getElementById('input-suggested-day');
+        const inputSuggestedTime = document.getElementById('input-suggested-time');
         const inputCinema = document.getElementById('input-cinema');
         const inputWhatsapp = document.getElementById('input-whatsapp');
         let editorSelectedTheme = currentConfig.theme;
@@ -1234,7 +1256,8 @@
         document.getElementById('open-editor-btn').addEventListener('click', () => {
             inputTitle.value = currentConfig.title;
             inputSubtitle.value = currentConfig.subtitle;
-            inputDateTime.value = currentConfig.dateTime === 'A combinar' ? '' : currentConfig.dateTime;
+            inputSuggestedDay.value = String(currentConfig.suggestedDay);
+            inputSuggestedTime.value = currentConfig.suggestedTime;
             inputCinema.value = currentConfig.cinema === 'A definir' ? '' : currentConfig.cinema;
             inputWhatsapp.value = currentConfig.whatsapp;
             highlightThemeOption(currentConfig.theme);
@@ -1275,11 +1298,13 @@
         }
 
         document.getElementById('generate-link-btn').addEventListener('click', () => {
+            const chosenDayNum = parseInt(inputSuggestedDay.value, 10) || defaultConfig.suggestedDay;
             currentConfig = {
                 theme: editorSelectedTheme,
                 title: inputTitle.value.trim() || defaultConfig.title,
                 subtitle: inputSubtitle.value.trim() || defaultConfig.subtitle,
-                dateTime: inputDateTime.value.trim() || 'A combinar',
+                suggestedDay: chosenDayNum,
+                suggestedTime: inputSuggestedTime.value.trim() || defaultConfig.suggestedTime,
                 cinema: inputCinema.value.trim() || 'A definir',
                 whatsapp: inputWhatsapp.value.trim()
             };
