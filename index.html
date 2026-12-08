@@ -218,6 +218,31 @@
             transform-origin: center center;
         }
 
+        /* Animações do Rosto/Máscara Principal do Doutor Destino */
+        @keyframes doomMaskHover {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-5px) scale(1.03); }
+        }
+        .doom-mask-hover {
+            animation: doomMaskHover 3.4s ease-in-out infinite;
+        }
+
+        @keyframes doomEyesGlow {
+            0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 3px #10b981); }
+            50% { opacity: 1; filter: drop-shadow(0 0 8px #34d399); }
+        }
+        .doom-eyes-glow {
+            animation: doomEyesGlow 2.2s ease-in-out infinite;
+        }
+
+        @keyframes doomMetalSheen {
+            0%, 100% { opacity: 0.15; transform: translateX(-6px); }
+            50% { opacity: 0.55; transform: translateX(6px); }
+        }
+        .doom-metal-sheen {
+            animation: doomMetalSheen 3.6s ease-in-out infinite;
+        }
+
         /* Permitir seleção de texto apenas nos inputs do modal */
         input, textarea {
             user-select: text;
@@ -264,33 +289,95 @@
                 <span>CONVOCAÇÃO ESPECIAL • MARVEL STUDIOS</span>
             </div>
 
-            <!-- Emblema Central Temático SVG (Escudo/Máscara & Ingresso Doomsday) -->
-            <div class="w-24 h-24 mx-auto mb-5 rounded-2xl flex items-center justify-center relative animate-float border"
-                 style="background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(15, 23, 42, 0.7) 100%); border-color: rgba(16, 185, 129, 0.35); box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.25);">
-                <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Rosto / Máscara Animada do Doutor Destino (Compacto e Delicado) -->
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center relative doom-mask-hover border overflow-hidden"
+                 style="background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.22) 0%, rgba(4, 15, 9, 0.88) 78%); border-color: rgba(16, 185, 129, 0.35); box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.25), inset 0 0 12px rgba(16, 185, 129, 0.12);">
+                <!-- Aura mística atrás do capuz -->
+                <div class="absolute inset-1 rounded-full doom-aura-pulse"
+                     style="background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, transparent 70%);"></div>
+
+                <svg class="w-12 h-12 relative z-10" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <linearGradient id="steelGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#f8fafc"/>
-                            <stop offset="50%" stop-color="#94a3b8"/>
-                            <stop offset="100%" stop-color="#475569"/>
+                        <!-- Gradiente do capuz verde-esmeralda sombrio -->
+                        <linearGradient id="doomHoodGrad" x1="25" y1="10" x2="95" y2="110" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#10b981"/>
+                            <stop offset="45%" stop-color="#065f46"/>
+                            <stop offset="100%" stop-color="#022c22"/>
                         </linearGradient>
-                        <linearGradient id="emeraldGlow" x1="16" y1="16" x2="48" y2="52" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#34d399"/>
-                            <stop offset="100%" stop-color="#059669"/>
+                        <!-- Gradiente do aço escovado da máscara -->
+                        <linearGradient id="doomSteelFace" x1="36" y1="26" x2="84" y2="96" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#f8fafc"/>
+                            <stop offset="35%" stop-color="#cbd5e1"/>
+                            <stop offset="70%" stop-color="#64748b"/>
+                            <stop offset="100%" stop-color="#334155"/>
+                        </linearGradient>
+                        <!-- Sombra lateral do rosto -->
+                        <linearGradient id="doomFaceShadow" x1="60" y1="30" x2="88" y2="90" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#0f172a" stop-opacity="0"/>
+                            <stop offset="100%" stop-color="#020617" stop-opacity="0.55"/>
+                        </linearGradient>
+                        <!-- Brilho metálico animado -->
+                        <linearGradient id="doomSheenGrad" x1="35" y1="25" x2="75" y2="95" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+                            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.7"/>
+                            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
                         </linearGradient>
                     </defs>
-                    <!-- Anel Externo Estilo Vingadores / Escudo -->
-                    <circle cx="32" cy="32" r="25" stroke="url(#steelGrad)" stroke-width="2.5" stroke-opacity="0.85"/>
-                    <circle cx="32" cy="32" r="20" stroke="url(#emeraldGlow)" stroke-width="1.5" stroke-dasharray="4 3"/>
-                    <!-- Capuz / Silhueta Estilizada -->
-                    <path d="M32 11C22.5 11 16 18.5 16 29C16 37.5 21.5 46.5 32 52C42.5 46.5 48 37.5 48 29C48 18.5 41.5 11 32 11Z" fill="#06160d" stroke="url(#steelGrad)" stroke-width="2"/>
-                    <!-- Placa Facial Metálica -->
-                    <path d="M22 26L32 23L42 26L40 41L32 46L24 41L22 26Z" fill="url(#steelGrad)" fill-opacity="0.18" stroke="url(#steelGrad)" stroke-width="1.6"/>
-                    <!-- Olhos Esmeralda Místicos -->
-                    <path d="M24.5 29.5L29.5 31L25 32.5Z" fill="#34d399"/>
-                    <path d="M39.5 29.5L34.5 31L39 32.5Z" fill="#34d399"/>
-                    <!-- Detalhe A / Cinema na base -->
-                    <path d="M28 40L32 34L36 40" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <!-- Capuz Externo com dobras -->
+                    <path d="M60 10C31 10 17 33 19 67C20 86 28 102 36 109H84C92 102 100 86 101 67C103 33 89 10 60 10Z"
+                          fill="url(#doomHoodGrad)" stroke="#022c22" stroke-width="2.5"/>
+                    <!-- Dobras do tecido do capuz -->
+                    <path d="M26 42C23 62 25 84 32 104" stroke="#047857" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M94 42C97 62 95 84 88 104" stroke="#022c22" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+
+                    <!-- Cavidade interna escura do capuz -->
+                    <path d="M60 19C38 19 28 37 29 64C30 81 39 95 60 98C81 95 90 81 91 64C92 37 82 19 60 19Z"
+                          fill="#020b06"/>
+
+                    <!-- Máscara Metálica Esculpida -->
+                    <path d="M37 38C37 29 47 25 60 25C73 25 83 29 83 38L80 73C79 84 69 92 60 94C51 92 41 84 40 73L37 38Z"
+                          fill="url(#doomSteelFace)" stroke="#1e293b" stroke-width="2"/>
+
+                    <!-- Sombreamento dramático da máscara -->
+                    <path d="M60 25C73 25 83 29 83 38L80 73C79 84 69 92 60 94V25Z"
+                          fill="url(#doomFaceShadow)"/>
+
+                    <!-- Vincos da testa e maçãs do rosto -->
+                    <path d="M40 43L57 49H63L80 43" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M41 58L49 65L45 78" stroke="#475569" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
+                    <path d="M79 58L71 65L75 78" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+
+                    <!-- Placa nasal metálica -->
+                    <path d="M57 49L55 66L60 69L65 66L63 49" fill="#94a3b8" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/>
+
+                    <!-- Cavidades dos Olhos e Olhos Verdes Brilhantes -->
+                    <g class="doom-eyes-glow">
+                        <!-- Fenda esquerda -->
+                        <path d="M42 48L55 52L53 56L43 54Z" fill="#022c22"/>
+                        <path d="M44 50L53 52.8L52 54.8L44.5 53.2Z" fill="#34d399"/>
+                        <circle cx="49" cy="52.5" r="1.3" fill="#ecfdf5"/>
+                        <!-- Fenda direita -->
+                        <path d="M78 48L65 52L67 56L77 54Z" fill="#022c22"/>
+                        <path d="M76 50L67 52.8L68 54.8L75.5 53.2Z" fill="#34d399"/>
+                        <circle cx="71" cy="52.5" r="1.3" fill="#ecfdf5"/>
+                    </g>
+
+                    <!-- Respirador / Grade da Boca -->
+                    <path d="M47 73H73L70 84H50L47 73Z" fill="#0f172a" stroke="#334155" stroke-width="1.5" stroke-linejoin="round"/>
+                    <line x1="53" y1="73" x2="53.5" y2="84" stroke="#94a3b8" stroke-width="1.6"/>
+                    <line x1="58" y1="73" x2="58" y2="84" stroke="#94a3b8" stroke-width="1.6"/>
+                    <line x1="62" y1="73" x2="62" y2="84" stroke="#94a3b8" stroke-width="1.6"/>
+                    <line x1="67" y1="73" x2="66.5" y2="84" stroke="#94a3b8" stroke-width="1.6"/>
+
+                    <!-- Rebites laterais da armadura facial -->
+                    <circle cx="41" cy="37" r="1.5" fill="#475569"/>
+                    <circle cx="79" cy="37" r="1.5" fill="#1e293b"/>
+                    <circle cx="43" cy="69" r="1.5" fill="#475569"/>
+                    <circle cx="77" cy="69" r="1.5" fill="#1e293b"/>
+
+                    <!-- Reflexo metálico animado passando pela máscara -->
+                    <path class="doom-metal-sheen" d="M46 28L54 27L47 88L41 82L46 28Z" fill="url(#doomSheenGrad)"/>
                 </svg>
             </div>
 
