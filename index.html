@@ -445,15 +445,15 @@
                         Escolha ou sugira um horário:
                     </label>
                     <div class="grid grid-cols-3 gap-1.5 mb-2">
-                        <button type="button" data-time="16:30"
+                        <button type="button" data-time="19:30"
                             class="time-pill py-1.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer text-slate-200">
                             19:30
                         </button>
-                        <button type="button" data-time="19:30"
+                        <button type="button" data-time="20:00"
                             class="time-pill py-1.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer text-slate-200">
                             20:00
                         </button>
-                        <button type="button" data-time="21:15"
+                        <button type="button" data-time="20:30"
                             class="time-pill py-1.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer text-slate-200">
                             20:30
                         </button>
@@ -509,7 +509,7 @@
             <div class="hidden">
                 <span id="final-summary-date">21 de Dezembro (Seg)</span>
                 <span id="final-summary-time">19:30</span>
-                <span id="final-summary-cinema">A definir</span>
+                <span id="final-summary-cinema">Cinemark SP Market</span>
             </div>
 
             <!-- Botões de Ação com Imagem e WhatsApp -->
@@ -605,9 +605,9 @@
                         <select id="input-suggested-day"
                             class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-emerald-500">
                             <option value="18">18/12 (Sexta-feira)</option>
-                            <option value="19" selected>19/12 (Sábado)</option>
+                            <option value="19">19/12 (Sábado)</option>
                             <option value="20">20/12 (Domingo)</option>
-                            <option value="21">21/12 (Segunda-feira)</option>
+                            <option value="21" selected>21/12 (Segunda-feira)</option>
                             <option value="22">22/12 (Terça-feira)</option>
                             <option value="23">23/12 (Quarta-feira)</option>
                             <option value="24">24/12 (Quinta-feira)</option>
@@ -622,7 +622,7 @@
 
                 <div>
                     <label for="input-cinema" class="block text-xs font-bold text-slate-300 mb-1">Cinema / Local Sugerido</label>
-                    <input id="input-cinema" type="text" maxlength="55" placeholder="Ex: Cinemark Shopping Taboão / Morumbi"
+                    <input id="input-cinema" type="text" maxlength="55" placeholder="Ex: Cinemark SP Market"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-emerald-500">
                 </div>
 
@@ -679,13 +679,18 @@
         // =========================================================================
         // 1. CONFIGURAÇÃO E ESTADO DO CONVITE (VINGADORES: DOUTOR DESTINO)
         // =========================================================================
+        // Lê automaticamente os textos padrão direto do HTML para respeitar qualquer edição manual
+        const htmlTitleEl = document.getElementById('display-title');
+        const htmlSubtitleEl = document.getElementById('display-subtitle');
+        const htmlCinemaEl = document.getElementById('summary-cinema');
+
         const defaultConfig = {
             theme: 'doom',
-            title: 'Você está sendo convidada para assistir Vingadores: Doutor Destino! 🎬',
-            subtitle: 'Prometo pipoca garantida, ótimas teorias pós-créditos e uma boa companhia. O destino está chamando... e aí, topa?',
-            suggestedDay: 19,
+            title: htmlTitleEl ? htmlTitleEl.textContent.trim() : 'Você está convidada para assistir Vingadores: Doutor Destino! 🎬',
+            subtitle: htmlSubtitleEl ? htmlSubtitleEl.textContent.trim() : 'Pipoca garantida, ótimas teorias pós-créditos, piadas ruins e uma boa companhia. O Destino chama... e aí, topa?',
+            suggestedDay: 21,
             suggestedTime: '19:30',
-            cinema: 'A definir',
+            cinema: htmlCinemaEl ? htmlCinemaEl.textContent.trim() : 'Cinemark SP Market',
             whatsapp: ''
         };
 
@@ -800,7 +805,7 @@
             selectedDay = currentConfig.suggestedDay;
             selectedTime = currentConfig.suggestedTime;
 
-            const presetTimes = ['16:30', '19:30', '21:15'];
+            const presetTimes = Array.from(document.querySelectorAll('.time-pill')).map(p => p.dataset.time);
             const customInput = document.getElementById('custom-time-input');
             if (customInput) {
                 if (selectedTime && !presetTimes.includes(selectedTime)) {
@@ -1467,7 +1472,7 @@
 
             pCtx.fillStyle = 'rgba(148, 163, 184, 0.65)';
             pCtx.font = '600 16px monospace';
-            pCtx.fillText('LATVERIA-VIP-2026 • SALA IMAX / 3D • CENA PÓS-CRÉDITOS INCLUSA', W / 2, 1092);
+            pCtx.fillText('LATVERIA-VIP-2026 • SALA INFINITY VISION / 3D • CENA PÓS-CRÉDITOS', W / 2, 1092);
 
             // Atualiza a imagem na tela
             previewImg.src = passCanvas.toDataURL('image/png');
