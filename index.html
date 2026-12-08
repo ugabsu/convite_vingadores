@@ -682,13 +682,17 @@
         // Lê automaticamente os textos padrão direto do HTML para respeitar qualquer edição manual
         const htmlTitleEl = document.getElementById('display-title');
         const htmlSubtitleEl = document.getElementById('display-subtitle');
+        const htmlSuggestionEl = document.getElementById('summary-suggestion');
         const htmlCinemaEl = document.getElementById('summary-cinema');
+
+        const parsedHtmlDay = htmlSuggestionEl ? parseInt(htmlSuggestionEl.textContent.trim(), 10) : NaN;
+        const initialDay = (parsedHtmlDay >= 18 && parsedHtmlDay <= 24) ? parsedHtmlDay : 21;
 
         const defaultConfig = {
             theme: 'doom',
             title: htmlTitleEl ? htmlTitleEl.textContent.trim() : 'Você está convidada para assistir Vingadores: Doutor Destino! 🎬',
             subtitle: htmlSubtitleEl ? htmlSubtitleEl.textContent.trim() : 'Pipoca garantida, ótimas teorias pós-créditos, piadas ruins e uma boa companhia. O Destino chama... e aí, topa?',
-            suggestedDay: 21,
+            suggestedDay: initialDay,
             suggestedTime: '19:30',
             cinema: htmlCinemaEl ? htmlCinemaEl.textContent.trim() : 'Cinemark SP Market',
             whatsapp: ''
