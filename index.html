@@ -163,15 +163,6 @@
             white-space: nowrap;
         }
 
-        /* Animação de flutuação suave do emblema */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .animate-float {
-            animation: floatSlow 3.4s ease-in-out infinite;
-        }
-
         /* Entrada suave */
         @keyframes popIn {
             0% { opacity: 0; transform: scale(0.92) translateY(14px); }
@@ -179,34 +170,6 @@
         }
         .animate-pop-in {
             animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        /* Animações do Cartoon do Doutor Destino (compatíveis com mobile Safari/Chrome) */
-        @keyframes doomHeroFloat {
-            0%, 100% { transform: translateY(0px) rotate(-1deg); }
-            50% { transform: translateY(-7px) rotate(1.5deg); }
-        }
-        .doom-cartoon-float {
-            animation: doomHeroFloat 3s ease-in-out infinite;
-            transform-origin: center center;
-        }
-
-        @keyframes doomEyesBlink {
-            0%, 46%, 50%, 94%, 98%, 100% { transform: scaleY(1); }
-            48%, 96% { transform: scaleY(0.1); }
-        }
-        .doom-eyes-blink {
-            animation: doomEyesBlink 4.2s infinite;
-            transform-origin: center 54px;
-        }
-
-        @keyframes doomCapeWave {
-            0%, 100% { transform: skewX(0deg) scaleX(1); }
-            50% { transform: skewX(-2.5deg) scaleX(1.03); }
-        }
-        .doom-cape-wave {
-            animation: doomCapeWave 2.8s ease-in-out infinite;
-            transform-origin: 70px 72px;
         }
 
         @keyframes doomAuraPulse {
@@ -244,7 +207,7 @@
         }
 
         /* Permitir seleção de texto apenas nos inputs do modal */
-        input, textarea {
+        input, textarea, select {
             user-select: text;
             -webkit-user-select: text;
         }
@@ -516,147 +479,62 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL FINAL: PARABÉNS + CARTOON ANIMADO DO DOUTOR DESTINO             -->
+    <!-- MODAL FINAL: PARABÉNS + IMAGEM ESTILIZADA DO PASSE VIP (DOUTOR DESTINO)-->
     <!-- ===================================================================== -->
     <div id="final-congrats-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-        <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 text-center relative animate-pop-in max-h-[92vh] overflow-y-auto modal-scroll">
+        <div class="glass-card w-full max-w-md rounded-3xl p-5 sm:p-6 text-center relative animate-pop-in max-h-[92vh] overflow-y-auto modal-scroll">
             <div class="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent"></div>
 
             <!-- Badge Superior -->
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase mb-3 border"
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase mb-2.5 border"
                  style="background: var(--accent-pill); border-color: var(--accent-pill-border); color: #6ee7b7;">
                 <span>🎟️ INGRESSO & COMBO GARANTIDOS</span>
             </div>
 
-            <!-- Cena Cartoon Animada do Doutor Destino (100% SVG inline responsivo para mobile) -->
-            <div class="w-40 h-40 mx-auto mb-3 relative flex items-center justify-center">
-                <!-- Brilho esmeralda de fundo -->
-                <div class="absolute inset-2 rounded-full doom-aura-pulse"
-                     style="background: radial-gradient(circle, rgba(16, 185, 129, 0.38) 0%, rgba(5, 150, 105, 0.08) 60%, transparent 75%);"></div>
-
-                <svg class="w-36 h-36 relative z-10 doom-cartoon-float overflow-visible" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="cartoonMetal" x1="45" y1="30" x2="95" y2="85" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#f8fafc"/>
-                            <stop offset="50%" stop-color="#94a3b8"/>
-                            <stop offset="100%" stop-color="#475569"/>
-                        </linearGradient>
-                        <linearGradient id="cartoonCloak" x1="30" y1="20" x2="110" y2="125" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#10b981"/>
-                            <stop offset="55%" stop-color="#047857"/>
-                            <stop offset="100%" stop-color="#064e3b"/>
-                        </linearGradient>
-                        <linearGradient id="vipTicketGold" x1="90" y1="65" x2="132" y2="95" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#fde047"/>
-                            <stop offset="100%" stop-color="#eab308"/>
-                        </linearGradient>
-                    </defs>
-
-                    <!-- Capa esvoaçante -->
-                    <path class="doom-cape-wave" d="M36 74C22 92 20 116 26 126H114C120 116 118 92 104 74H36Z" fill="url(#cartoonCloak)" stroke="#022c22" stroke-width="2.5"/>
-
-                    <!-- Corpo / Túnica Cartoon -->
-                    <rect x="44" y="74" width="52" height="48" rx="18" fill="#065f46" stroke="#022c22" stroke-width="2.5"/>
-                    <!-- Placa peitoral metálica -->
-                    <path d="M50 76H90L85 96H55L50 76Z" fill="url(#cartoonMetal)" stroke="#1e293b" stroke-width="2"/>
-                    <!-- Cinto e Fivela -->
-                    <rect x="44" y="102" width="52" height="8" rx="3" fill="#451a03"/>
-                    <rect x="64" y="100" width="12" height="12" rx="3" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
-                    <!-- Broches dourados da capa -->
-                    <circle cx="48" cy="78" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
-                    <circle cx="92" cy="78" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
-
-                    <!-- Capuz Verde Cartoon -->
-                    <path d="M70 16C45 16 34 36 36 62C37 72 46 78 70 78C94 78 103 72 104 62C106 36 95 16 70 16Z" fill="url(#cartoonCloak)" stroke="#022c22" stroke-width="2.5"/>
-                    <!-- Sombra interna do capuz -->
-                    <path d="M70 24C52 24 44 39 45 59C46 67 53 72 70 72C87 72 94 67 95 59C96 39 88 24 70 24Z" fill="#022c22"/>
-
-                    <!-- Máscara Metálica Cartoon -->
-                    <path d="M50 38C50 31 58 28 70 28C82 28 90 31 90 38L87 63C86 69 78 73 70 73C62 73 54 69 53 63L50 38Z" fill="url(#cartoonMetal)" stroke="#1e293b" stroke-width="2.2"/>
-                    <!-- Sobrancelhas metálicas expressivas -->
-                    <path d="M53 45L67 49" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M87 45L73 49" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
-
-                    <!-- Olhos verdes brilhantes que piscam -->
-                    <g class="doom-eyes-blink">
-                        <ellipse cx="60" cy="53" rx="5" ry="3.5" fill="#34d399"/>
-                        <circle cx="60" cy="53" r="1.8" fill="#ecfdf5"/>
-                        <ellipse cx="80" cy="53" rx="5" ry="3.5" fill="#34d399"/>
-                        <circle cx="80" cy="53" r="1.8" fill="#ecfdf5"/>
-                    </g>
-
-                    <!-- Grade da boca cartoon -->
-                    <rect x="59" y="62" width="22" height="6" rx="3" fill="#1e293b"/>
-                    <line x1="64" y1="62" x2="64" y2="68" stroke="#94a3b8" stroke-width="1.3"/>
-                    <line x1="70" y1="62" x2="70" y2="68" stroke="#94a3b8" stroke-width="1.3"/>
-                    <line x1="76" y1="62" x2="76" y2="68" stroke="#94a3b8" stroke-width="1.3"/>
-
-                    <!-- Balde de Pipoca na mão esquerda -->
-                    <g transform="translate(14, 78) rotate(-8)">
-                        <path d="M4 14H28L25 38H7L4 14Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.8"/>
-                        <path d="M11 14L12 38M16 14V38M21 14L20 38" stroke="#ffffff" stroke-width="2.2"/>
-                        <!-- Pipocas fofinhas no topo -->
-                        <circle cx="9" cy="11" r="5" fill="#fef08a"/>
-                        <circle cx="16" cy="9" r="5.5" fill="#fde047"/>
-                        <circle cx="23" cy="11" r="5" fill="#fef9c3"/>
-                        <circle cx="13" cy="13" r="4" fill="#fef08a"/>
-                        <circle cx="20" cy="13" r="4" fill="#fde047"/>
-                    </g>
-                    <!-- Mão metálica segurando a pipoca -->
-                    <circle cx="38" cy="100" r="6.5" fill="url(#cartoonMetal)" stroke="#1e293b" stroke-width="1.8"/>
-
-                    <!-- Ingresso VIP Dourado na mão direita -->
-                    <g transform="translate(95, 72) rotate(12)">
-                        <rect x="0" y="0" width="32" height="18" rx="4" fill="url(#vipTicketGold)" stroke="#854d0e" stroke-width="1.8"/>
-                        <line x1="9" y1="2" x2="9" y2="16" stroke="#854d0e" stroke-width="1.2" stroke-dasharray="2 2"/>
-                        <text x="13" y="12" fill="#713f12" font-size="7.5" font-weight="900" font-family="sans-serif">VIP</text>
-                    </g>
-                    <!-- Mão metálica segurando o ingresso -->
-                    <circle cx="101" cy="94" r="6.5" fill="url(#cartoonMetal)" stroke="#1e293b" stroke-width="1.8"/>
-
-                    <!-- Faíscas mágicas ao redor -->
-                    <circle cx="22" cy="40" r="2.5" fill="#34d399"/>
-                    <circle cx="118" cy="44" r="3" fill="#6ee7b7"/>
-                    <circle cx="114" cy="112" r="2" fill="#fde047"/>
-                </svg>
-            </div>
-
-            <h2 class="text-xl sm:text-2xl font-extrabold mb-2 text-white leading-tight">
+            <h2 class="text-lg sm:text-xl font-extrabold mb-1.5 text-white leading-tight">
                 Parabéns, você garantiu um ótimo encontro! 🎉
             </h2>
 
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                Até o Doutor Destino aprovou essa escolha! Agora é só enviar a confirmação para fechar os últimos detalhes.
+            <p class="text-xs text-slate-300 leading-relaxed mb-3.5">
+                Até o Doutor Destino aprovou essa escolha! Agora é só enviar o passe gerado para fechar os últimos detalhes.
             </p>
 
-            <!-- Resumo Final Consolidado -->
-            <div class="mb-5 p-3.5 rounded-2xl text-left text-xs space-y-1.5 border"
-                 style="background: rgba(5, 18, 11, 0.72); border-color: rgba(16, 185, 129, 0.35);">
-                <div class="flex items-center justify-between text-emerald-400 font-bold uppercase tracking-wider text-[10px] pb-1 border-b border-emerald-500/20">
-                    <span>✅ RESUMO OFICIAL</span>
-                    <span>VINGADORES</span>
-                </div>
-                <div class="flex items-center justify-between text-slate-200 pt-0.5">
-                    <span class="text-slate-400">Data Escolhida:</span>
-                    <span id="final-summary-date" class="font-bold text-emerald-300">19 de Dezembro (Sáb)</span>
-                </div>
-                <div class="flex items-center justify-between text-slate-200">
-                    <span class="text-slate-400">Horário:</span>
-                    <span id="final-summary-time" class="font-semibold text-white">19:30</span>
-                </div>
-                <div class="flex items-center justify-between text-slate-200">
-                    <span class="text-slate-400">Cinema:</span>
-                    <span id="final-summary-cinema" class="font-semibold text-white">A definir</span>
-                </div>
+            <!-- Prévia da Imagem Estilizada do Passe VIP (Gerada via Canvas) -->
+            <div class="mb-4 rounded-2xl overflow-hidden border border-emerald-500/40 shadow-2xl bg-slate-950/90 relative">
+                <img id="vip-pass-preview" alt="Passe VIP Vingadores: Doutor Destino" class="w-full h-auto block" />
+                <canvas id="vip-pass-canvas" width="900" height="1180" class="hidden"></canvas>
             </div>
 
-            <!-- Botão Final de WhatsApp -->
-            <button id="whatsapp-btn" type="button"
-                class="w-full py-4 px-6 rounded-2xl font-extrabold text-white text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 transition-transform active:scale-95 cursor-pointer"
-                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.45);">
-                <i data-lucide="send" class="w-5 h-5"></i>
-                <span>Enviar confirmação no WhatsApp</span>
-            </button>
+            <!-- Resumo Final Consolidado (mantido oculto para referência interna) -->
+            <div class="hidden">
+                <span id="final-summary-date">19 de Dezembro (Sáb)</span>
+                <span id="final-summary-time">19:30</span>
+                <span id="final-summary-cinema">A definir</span>
+            </div>
+
+            <!-- Botões de Ação com Imagem e WhatsApp -->
+            <div class="space-y-2.5">
+                <button id="share-pass-image-btn" type="button"
+                    class="w-full py-4 px-6 rounded-2xl font-extrabold text-white text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 transition-transform active:scale-95 cursor-pointer"
+                    style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.45);">
+                    <i data-lucide="share-2" class="w-5 h-5"></i>
+                    <span>Enviar Imagem no WhatsApp 📲</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button id="download-pass-btn" type="button"
+                        class="py-3 px-3 rounded-2xl font-bold text-emerald-200 text-xs border border-emerald-500/35 bg-emerald-950/50 hover:bg-emerald-900/50 flex items-center justify-center gap-1.5 transition-transform active:scale-95 cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Baixar Imagem</span>
+                    </button>
+
+                    <button id="whatsapp-btn" type="button"
+                        class="py-3 px-3 rounded-2xl font-bold text-slate-200 text-xs border border-slate-600/50 bg-slate-800/60 hover:bg-slate-800 flex items-center justify-center gap-1.5 transition-transform active:scale-95 cursor-pointer">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Só Texto</span>
+                    </button>
+                </div>
+            </div>
 
             <button id="back-to-combo-btn" type="button"
                 class="mt-3 w-full py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-emerald-300 transition-colors cursor-pointer">
@@ -1097,14 +975,13 @@
         btnNo.addEventListener('click', moveNoButtonAway);
 
         // =========================================================================
-        // 5. CELEBRAÇÃO (VERDE ESMERALDA, PRATA E DOURADO) & WHATSAPP
+        // 5. CELEBRAÇÃO, GERAÇÃO DA IMAGEM DO PASSE VIP & WHATSAPP
         // =========================================================================
         const celebrationModal = document.getElementById('celebration-modal');
 
         function fireCelebrationConfetti() {
             if (typeof confetti !== 'function') return;
 
-            // Tons de verde esmeralda, prata metálico e dourado
             const colors = ['#10b981', '#34d399', '#cbd5e1', '#f8fafc', '#fbbf24'];
             confetti({
                 particleCount: 85,
@@ -1171,14 +1048,443 @@
             return customVal !== '' ? customVal : selectedTime;
         }
 
-        // Avança do calendário para a tela final de Parabéns com o Doutor Destino Cartoon
+        // Helper para retângulos arredondados compatível com qualquer navegador/iOS
+        function drawRoundedRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        // Desenha o mini Doutor Destino estilizado dentro do Canvas da imagem final
+        function drawMiniDoomOnCanvas(ctx, centerX, centerY, scale) {
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.scale(scale, scale);
+
+            // Aura mística atrás do Doutor Destino
+            const aura = ctx.createRadialGradient(0, 0, 10, 0, 0, 95);
+            aura.addColorStop(0, 'rgba(16, 185, 129, 0.45)');
+            aura.addColorStop(0.6, 'rgba(5, 150, 105, 0.12)');
+            aura.addColorStop(1, 'rgba(16, 185, 129, 0)');
+            ctx.fillStyle = aura;
+            ctx.beginPath();
+            ctx.arc(0, 0, 95, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Capa esvoaçante
+            ctx.fillStyle = '#047857';
+            ctx.strokeStyle = '#022c22';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(-40, 6);
+            ctx.quadraticCurveTo(-58, 34, -52, 62);
+            ctx.lineTo(52, 62);
+            ctx.quadraticCurveTo(58, 34, 40, 6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Corpo / Túnica
+            drawRoundedRect(ctx, -30, 6, 60, 54, 18);
+            ctx.fillStyle = '#065f46';
+            ctx.fill();
+            ctx.stroke();
+
+            // Placa peitoral metálica
+            const chestGrad = ctx.createLinearGradient(-25, 8, 25, 32);
+            chestGrad.addColorStop(0, '#f8fafc');
+            chestGrad.addColorStop(0.5, '#94a3b8');
+            chestGrad.addColorStop(1, '#475569');
+            ctx.fillStyle = chestGrad;
+            ctx.beginPath();
+            ctx.moveTo(-24, 9);
+            ctx.lineTo(24, 9);
+            ctx.lineTo(18, 31);
+            ctx.lineTo(-18, 31);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+
+            // Cinto e fivela dourada
+            ctx.fillStyle = '#451a03';
+            ctx.fillRect(-30, 38, 60, 9);
+            drawRoundedRect(ctx, -7, 36, 14, 13, 3);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fill();
+
+            // Broches dourados da capa
+            ctx.fillStyle = '#fbbf24';
+            ctx.strokeStyle = '#78350f';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.arc(-25, 11, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(25, 11, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Capuz Verde
+            const hoodGrad = ctx.createLinearGradient(-35, -62, 35, 12);
+            hoodGrad.addColorStop(0, '#10b981');
+            hoodGrad.addColorStop(1, '#064e3b');
+            ctx.fillStyle = hoodGrad;
+            ctx.strokeStyle = '#022c22';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, -62);
+            ctx.bezierCurveTo(-32, -62, -42, -38, -39, -8);
+            ctx.bezierCurveTo(-38, 5, -26, 11, 0, 11);
+            ctx.bezierCurveTo(26, 11, 38, 5, 39, -8);
+            ctx.bezierCurveTo(42, -38, 32, -62, 0, -62);
+            ctx.fill();
+            ctx.stroke();
+
+            // Interior escuro do capuz
+            ctx.fillStyle = '#022c22';
+            ctx.beginPath();
+            ctx.moveTo(0, -52);
+            ctx.bezierCurveTo(-22, -52, -30, -34, -28, -11);
+            ctx.bezierCurveTo(-27, -2, -18, 4, 0, 4);
+            ctx.bezierCurveTo(18, 4, 27, -2, 28, -11);
+            ctx.bezierCurveTo(30, -34, 22, -52, 0, -52);
+            ctx.fill();
+
+            // Máscara Metálica
+            const maskGrad = ctx.createLinearGradient(-22, -46, 22, 4);
+            maskGrad.addColorStop(0, '#f8fafc');
+            maskGrad.addColorStop(0.55, '#cbd5e1');
+            maskGrad.addColorStop(1, '#64748b');
+            ctx.fillStyle = maskGrad;
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(-22, -36);
+            ctx.quadraticCurveTo(-22, -47, 0, -47);
+            ctx.quadraticCurveTo(22, -47, 22, -36);
+            ctx.lineTo(19, -7);
+            ctx.quadraticCurveTo(17, 4, 0, 4);
+            ctx.quadraticCurveTo(-17, 4, -19, -7);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Sobrancelhas metálicas
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.moveTo(-18, -28);
+            ctx.lineTo(-4, -23);
+            ctx.moveTo(18, -28);
+            ctx.lineTo(4, -23);
+            ctx.stroke();
+
+            // Olhos verdes brilhantes
+            ctx.fillStyle = '#34d399';
+            ctx.shadowColor = '#10b981';
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.ellipse(-11, -19, 5.5, 3.8, 0, 0, Math.PI * 2);
+            ctx.ellipse(11, -19, 5.5, 3.8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            ctx.fillStyle = '#ecfdf5';
+            ctx.beginPath();
+            ctx.arc(-11, -19, 1.8, 0, Math.PI * 2);
+            ctx.arc(11, -19, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Grade da boca
+            drawRoundedRect(ctx, -12, -9, 24, 6.5, 3);
+            ctx.fillStyle = '#1e293b';
+            ctx.fill();
+
+            // Balde de Pipoca na mão esquerda
+            ctx.save();
+            ctx.translate(-52, 16);
+            ctx.rotate(-0.14);
+            ctx.fillStyle = '#ef4444';
+            ctx.strokeStyle = '#7f1d1d';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, 8);
+            ctx.lineTo(28, 8);
+            ctx.lineTo(24, 36);
+            ctx.lineTo(4, 36);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(9, 8);
+            ctx.lineTo(10, 36);
+            ctx.moveTo(14, 8);
+            ctx.lineTo(14, 36);
+            ctx.moveTo(19, 8);
+            ctx.lineTo(18, 36);
+            ctx.stroke();
+
+            const popcorns = [
+                { x: 6, y: 5, r: 5.5, c: '#fef08a' },
+                { x: 14, y: 3, r: 6, c: '#fde047' },
+                { x: 22, y: 5, r: 5.5, c: '#fef9c3' },
+                { x: 10, y: 7, r: 4.5, c: '#fef08a' },
+                { x: 18, y: 7, r: 4.5, c: '#fde047' }
+            ];
+            popcorns.forEach(p => {
+                ctx.fillStyle = p.c;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.restore();
+
+            // Mão esquerda
+            ctx.fillStyle = '#cbd5e1';
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(-34, 34, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Ingresso VIP dourado na mão direita
+            ctx.save();
+            ctx.translate(30, 4);
+            ctx.rotate(0.2);
+            const ticketGrad = ctx.createLinearGradient(0, 0, 36, 20);
+            ticketGrad.addColorStop(0, '#fde047');
+            ticketGrad.addColorStop(1, '#eab308');
+            drawRoundedRect(ctx, 0, 0, 36, 20, 4);
+            ctx.fillStyle = ticketGrad;
+            ctx.fill();
+            ctx.strokeStyle = '#854d0e';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#713f12';
+            ctx.font = '900 9px Inter, sans-serif';
+            ctx.fillText('VIP', 14, 13);
+            ctx.restore();
+
+            // Mão direita
+            ctx.fillStyle = '#cbd5e1';
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(34, 28, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        // Gera a imagem completa do Passe VIP Oficial em Canvas e exibe na prévia
+        function renderVipPassImage(chosenDate, chosenTime, chosenCinema) {
+            const passCanvas = document.getElementById('vip-pass-canvas');
+            const previewImg = document.getElementById('vip-pass-preview');
+            if (!passCanvas || !previewImg) return;
+
+            const pCtx = passCanvas.getContext('2d');
+            const W = passCanvas.width;
+            const H = passCanvas.height;
+
+            // Fundo cinematográfico escuro verde-esmeralda
+            const bgGrad = pCtx.createRadialGradient(W / 2, 160, 40, W / 2, H / 2, 820);
+            bgGrad.addColorStop(0, '#123c24');
+            bgGrad.addColorStop(0.5, '#07170e');
+            bgGrad.addColorStop(1, '#020805');
+            pCtx.fillStyle = bgGrad;
+            pCtx.fillRect(0, 0, W, H);
+
+            // Grid sutil de linhas tecnológicas/místicas de Latvéria
+            pCtx.strokeStyle = 'rgba(16, 185, 129, 0.06)';
+            pCtx.lineWidth = 1.5;
+            for (let x = 0; x <= W; x += 45) {
+                pCtx.beginPath();
+                pCtx.moveTo(x, 0);
+                pCtx.lineTo(x, H);
+                pCtx.stroke();
+            }
+            for (let y = 0; y <= H; y += 45) {
+                pCtx.beginPath();
+                pCtx.moveTo(0, y);
+                pCtx.lineTo(W, y);
+                pCtx.stroke();
+            }
+
+            // Faíscas esmeralda e metálicas espalhadas
+            const sparks = [
+                { x: 110, y: 140, r: 4, c: '#34d399' },
+                { x: 790, y: 180, r: 5, c: '#10b981' },
+                { x: 150, y: 420, r: 3.5, c: '#cbd5e1' },
+                { x: 760, y: 460, r: 4, c: '#6ee7b7' },
+                { x: 130, y: 980, r: 4.5, c: '#fde047' },
+                { x: 780, y: 1020, r: 4, c: '#34d399' }
+            ];
+            sparks.forEach(s => {
+                pCtx.fillStyle = s.c;
+                pCtx.shadowColor = s.c;
+                pCtx.shadowBlur = 12;
+                pCtx.beginPath();
+                pCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                pCtx.fill();
+            });
+            pCtx.shadowBlur = 0;
+
+            // Moldura principal do Ingresso VIP
+            const cardX = 48;
+            const cardY = 48;
+            const cardW = W - 96;
+            const cardH = H - 96;
+
+            drawRoundedRect(pCtx, cardX, cardY, cardW, cardH, 38);
+            pCtx.fillStyle = 'rgba(8, 24, 15, 0.92)';
+            pCtx.fill();
+
+            const borderGrad = pCtx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+            borderGrad.addColorStop(0, '#34d399');
+            borderGrad.addColorStop(0.5, '#94a3b8');
+            borderGrad.addColorStop(1, '#10b981');
+            pCtx.strokeStyle = borderGrad;
+            pCtx.lineWidth = 4;
+            pCtx.stroke();
+
+            // Moldura interna fina
+            drawRoundedRect(pCtx, cardX + 14, cardY + 14, cardW - 28, cardH - 28, 28);
+            pCtx.strokeStyle = 'rgba(16, 185, 129, 0.25)';
+            pCtx.lineWidth = 1.5;
+            pCtx.stroke();
+
+            // Selo superior
+            drawRoundedRect(pCtx, W / 2 - 230, 88, 460, 44, 22);
+            pCtx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+            pCtx.fill();
+            pCtx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+            pCtx.lineWidth = 1.5;
+            pCtx.stroke();
+
+            pCtx.fillStyle = '#6ee7b7';
+            pCtx.font = '800 18px Inter, sans-serif';
+            pCtx.textAlign = 'center';
+            pCtx.fillText('CONVOCAÇÃO ACEITA • PASSE VIP OFICIAL', W / 2, 116);
+
+            // Anel rúnico atrás do Mini Doutor Destino
+            pCtx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+            pCtx.lineWidth = 2;
+            pCtx.setLineDash([10, 8]);
+            pCtx.beginPath();
+            pCtx.arc(W / 2, 285, 126, 0, Math.PI * 2);
+            pCtx.stroke();
+            pCtx.setLineDash([]);
+
+            // Desenha o Mini Doutor Destino com Pipoca e Ingresso VIP
+            drawMiniDoomOnCanvas(pCtx, W / 2, 285, 1.68);
+
+            // Título do Filme
+            pCtx.fillStyle = '#94a3b8';
+            pCtx.font = '700 22px Inter, sans-serif';
+            pCtx.fillText('MISSÃO CONFIRMADA PARA ASSISTIR', W / 2, 468);
+
+            pCtx.fillStyle = '#ffffff';
+            pCtx.font = '800 44px Cinzel, Plus Jakarta Sans, sans-serif';
+            pCtx.fillText('VINGADORES:', W / 2, 524);
+
+            const titleGrad = pCtx.createLinearGradient(220, 540, 680, 585);
+            titleGrad.addColorStop(0, '#6ee7b7');
+            titleGrad.addColorStop(0.5, '#34d399');
+            titleGrad.addColorStop(1, '#10b981');
+            pCtx.fillStyle = titleGrad;
+            pCtx.font = '800 48px Cinzel, Plus Jakarta Sans, sans-serif';
+            pCtx.fillText('DOUTOR DESTINO', W / 2, 580);
+
+            // Linha picotada de ingresso com recortes laterais
+            const tearY = 628;
+            pCtx.strokeStyle = 'rgba(16, 185, 129, 0.38)';
+            pCtx.lineWidth = 2.5;
+            pCtx.setLineDash([12, 10]);
+            pCtx.beginPath();
+            pCtx.moveTo(cardX + 26, tearY);
+            pCtx.lineTo(cardX + cardW - 26, tearY);
+            pCtx.stroke();
+            pCtx.setLineDash([]);
+
+            // Recortes semicirculares nas bordas do ingresso
+            pCtx.fillStyle = '#030a06';
+            pCtx.beginPath();
+            pCtx.arc(cardX, tearY, 22, -Math.PI / 2, Math.PI / 2);
+            pCtx.fill();
+            pCtx.beginPath();
+            pCtx.arc(cardX + cardW, tearY, 22, Math.PI / 2, -Math.PI / 2);
+            pCtx.fill();
+
+            // Cartões internos com as informações do encontro marcado
+            const boxX = 96;
+            const boxW = W - 192;
+
+            function drawInfoRow(y, label, value, highlight = false) {
+                drawRoundedRect(pCtx, boxX, y, boxW, 102, 22);
+                pCtx.fillStyle = highlight ? 'rgba(16, 185, 129, 0.14)' : 'rgba(15, 23, 42, 0.65)';
+                pCtx.fill();
+                pCtx.strokeStyle = highlight ? 'rgba(52, 211, 153, 0.45)' : 'rgba(148, 163, 184, 0.2)';
+                pCtx.lineWidth = 2;
+                pCtx.stroke();
+
+                pCtx.textAlign = 'left';
+                pCtx.fillStyle = '#94a3b8';
+                pCtx.font = '700 18px Inter, sans-serif';
+                pCtx.fillText(label.toUpperCase(), boxX + 28, y + 38);
+
+                pCtx.fillStyle = highlight ? '#6ee7b7' : '#f8fafc';
+                pCtx.font = '800 28px Plus Jakarta Sans, Inter, sans-serif';
+                const clippedVal = value.length > 34 ? value.slice(0, 33) + '…' : value;
+                pCtx.fillText(clippedVal, boxX + 28, y + 78);
+            }
+
+            drawInfoRow(664, '📅 Data Escolhida', chosenDate, true);
+            drawInfoRow(784, '⏰ Horário Marcado', chosenTime, false);
+            drawInfoRow(904, '📍 Cinema / Local', chosenCinema, false);
+
+            // Rodapé estilizado do ingresso
+            pCtx.textAlign = 'center';
+            pCtx.fillStyle = '#6ee7b7';
+            pCtx.font = '700 20px Inter, sans-serif';
+            pCtx.fillText('🍿 Pipoca garantida • Lugar reservado na linha do tempo', W / 2, 1054);
+
+            pCtx.fillStyle = 'rgba(148, 163, 184, 0.65)';
+            pCtx.font = '600 16px monospace';
+            pCtx.fillText('LATVERIA-VIP-2026 • SALA IMAX / 3D • CENA PÓS-CRÉDITOS INCLUSA', W / 2, 1092);
+
+            // Atualiza a imagem na tela
+            previewImg.src = passCanvas.toDataURL('image/png');
+        }
+
+        // Avança do calendário para a tela final de Parabéns com a Imagem do Passe VIP
         const finalCongratsModal = document.getElementById('final-congrats-modal');
         document.getElementById('confirm-combo-btn').addEventListener('click', () => {
             const cnText = currentConfig.cinema && currentConfig.cinema.trim() !== '' ? currentConfig.cinema.trim() : 'A definir';
+            const chosenDate = getFormattedSelectedDate();
+            const chosenTime = getFinalTimeText();
 
-            document.getElementById('final-summary-date').textContent = getFormattedSelectedDate();
-            document.getElementById('final-summary-time').textContent = getFinalTimeText();
+            document.getElementById('final-summary-date').textContent = chosenDate;
+            document.getElementById('final-summary-time').textContent = chosenTime;
             document.getElementById('final-summary-cinema').textContent = cnText;
+
+            renderVipPassImage(chosenDate, chosenTime, cnText);
 
             celebrationModal.classList.add('hidden');
             celebrationModal.classList.remove('flex');
@@ -1200,15 +1506,72 @@
             celebrationModal.classList.add('flex');
         });
 
-        // Envio para WhatsApp com data e horário escolhidos no calendário
-        document.getElementById('whatsapp-btn').addEventListener('click', () => {
+        function buildWhatsAppConfirmationMessage() {
             const chosenDate = getFormattedSelectedDate();
             const chosenTime = getFinalTimeText();
             const cnText = currentConfig.cinema && currentConfig.cinema.toLowerCase() !== 'a definir'
                 ? `\n📍 Cinema: ${currentConfig.cinema}`
                 : '';
 
-            const message = `Oi! Convite aceito para assistir Vingadores: Doutor Destino 🎬🍿\n🗓️ Data escolhida: *${chosenDate}*\n⏰ Horário: *${chosenTime}*${cnText}`;
+            return `Oi! Convite aceito para assistir Vingadores: Doutor Destino 🎬🍿\n🗓️ Data escolhida: *${chosenDate}*\n⏰ Horário: *${chosenTime}*${cnText}`;
+        }
+
+        // Baixar a imagem PNG do Passe VIP
+        document.getElementById('download-pass-btn').addEventListener('click', () => {
+            const passCanvas = document.getElementById('vip-pass-canvas');
+            if (!passCanvas) return;
+            const link = document.createElement('a');
+            link.download = 'passe-vip-vingadores-doutor-destino.png';
+            link.href = passCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Imagem do Passe VIP salva na galeria! 🖼️');
+        });
+
+        // Compartilhar a imagem diretamente no WhatsApp (Web Share API no celular) com fallback
+        document.getElementById('share-pass-image-btn').addEventListener('click', async () => {
+            const passCanvas = document.getElementById('vip-pass-canvas');
+            const message = buildWhatsAppConfirmationMessage();
+
+            if (passCanvas && navigator.share && navigator.canShare) {
+                try {
+                    const blob = await new Promise(resolve => passCanvas.toBlob(resolve, 'image/png'));
+                    const file = new File([blob], 'passe-vip-vingadores.png', { type: 'image/png' });
+
+                    if (navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Passe VIP • Vingadores: Doutor Destino',
+                            text: message
+                        });
+                        return;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                    console.warn('Compartilhamento nativo indisponível, usando fallback:', err);
+                }
+            }
+
+            // Fallback para desktop ou navegadores sem suporte a envio direto de arquivo: baixa a imagem e abre o WhatsApp
+            if (passCanvas) {
+                const link = document.createElement('a');
+                link.download = 'passe-vip-vingadores-doutor-destino.png';
+                link.href = passCanvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            showToast('Imagem baixada! Anexe ela na conversa do WhatsApp 📲');
+            setTimeout(() => {
+                document.getElementById('whatsapp-btn').click();
+            }, 600);
+        });
+
+        // Envio em texto para WhatsApp
+        document.getElementById('whatsapp-btn').addEventListener('click', () => {
+            const message = buildWhatsAppConfirmationMessage();
             const encodedMsg = encodeURIComponent(message);
 
             const cleanPhone = (currentConfig.whatsapp || '').replace(/\D/g, '');
