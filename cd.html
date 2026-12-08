@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Convocação Especial • Vingadores: Doutor Destino 🎬</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Cinzel / Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti para celebração -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Tema Padrão: Verde Doutor Destino (Doomsday) */
+        :root, body.theme-doom {
+            --bg-gradient: radial-gradient(circle at 50% 0%, #0e2a18 0%, #07130b 55%, #030805 100%);
+            --card-bg: rgba(10, 25, 16, 0.84);
+            --card-border: rgba(16, 185, 129, 0.28);
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --accent-emerald: #10b981;
+            --btn-yes-bg: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --btn-yes-shadow: rgba(16, 185, 129, 0.42);
+            --btn-no-bg: rgba(15, 35, 23, 0.92);
+            --btn-no-text: #cbd5e1;
+            --btn-no-border: rgba(148, 163, 184, 0.28);
+            --accent-pill: rgba(16, 185, 129, 0.14);
+            --accent-pill-border: rgba(16, 185, 129, 0.32);
+        }
+
+        /* Tema: Preto & Prata Metálico (Latveria Steel) */
+        body.theme-steel {
+            --bg-gradient: radial-gradient(circle at 50% 0%, #1e293b 0%, #090d14 60%, #020408 100%);
+            --card-bg: rgba(15, 23, 42, 0.85);
+            --card-border: rgba(148, 163, 184, 0.3);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-emerald: #34d399;
+            --btn-yes-bg: linear-gradient(135deg, #059669 0%, #047857 100%);
+            --btn-yes-shadow: rgba(52, 211, 153, 0.35);
+            --btn-no-bg: rgba(30, 41, 59, 0.92);
+            --btn-no-text: #e2e8f0;
+            --btn-no-border: rgba(148, 163, 184, 0.32);
+            --accent-pill: rgba(148, 163, 184, 0.14);
+            --accent-pill-border: rgba(148, 163, 184, 0.3);
+        }
+
+        /* Tema: Verde Místico (Arcane Emerald) */
+        body.theme-mystic {
+            --bg-gradient: radial-gradient(circle at top right, #064e3b 0%, #041f18 52%, #020c09 100%);
+            --card-bg: rgba(6, 36, 28, 0.84);
+            --card-border: rgba(52, 211, 153, 0.35);
+            --text-primary: #ecfdf5;
+            --text-secondary: #a7f3d0;
+            --accent-emerald: #22c55e;
+            --btn-yes-bg: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+            --btn-yes-shadow: rgba(34, 197, 94, 0.45);
+            --btn-no-bg: rgba(6, 48, 37, 0.92);
+            --btn-no-text: #d1fae5;
+            --btn-no-border: rgba(52, 211, 153, 0.3);
+            --accent-pill: rgba(34, 197, 94, 0.16);
+            --accent-pill-border: rgba(52, 211, 153, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            transition: background 0.5s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .font-cinema {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Fundo de partículas místicas e aura */
+        #particles-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Aura verde sutil atrás do cartão */
+        .ambient-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85vw;
+            max-width: 480px;
+            height: 480px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(5, 150, 105, 0.04) 45%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Cartão principal */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid var(--card-border);
+            box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        /* Animação pulsante do botão aceitar */
+        @keyframes pulseEmerald {
+            0%, 100% {
+                box-shadow: 0 10px 26px -5px var(--btn-yes-shadow), 0 0 0 0 rgba(16, 185, 129, 0.35);
+            }
+            50% {
+                box-shadow: 0 14px 34px -4px var(--btn-yes-shadow), 0 0 0 10px rgba(16, 185, 129, 0);
+            }
+        }
+
+        .btn-yes-style {
+            background: var(--btn-yes-bg);
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+            animation: pulseEmerald 2.4s infinite ease-in-out;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+        }
+
+        .btn-yes-style:active {
+            transform: scale(0.95) !important;
+        }
+
+        /* Estilo do botão fujão */
+        .btn-no-style {
+            background: var(--btn-no-bg);
+            color: var(--btn-no-text);
+            border: 1.5px solid var(--btn-no-border);
+            box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.45);
+            transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.2s ease,
+                        background 0.3s ease;
+            touch-action: none;
+            white-space: nowrap;
+        }
+
+        /* Animação de flutuação suave do emblema */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.4s ease-in-out infinite;
+        }
+
+        /* Entrada suave */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop-in {
+            animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Animações do Cartoon do Doutor Destino (compatíveis com mobile Safari/Chrome) */
+        @keyframes doomHeroFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+        .doom-cartoon-float {
+            animation: doomHeroFloat 3s ease-in-out infinite;
+            transform-origin: center center;
+        }
+
+        @keyframes doomEyesBlink {
+            0%, 46%, 50%, 94%, 98%, 100% { transform: scaleY(1); }
+            48%, 96% { transform: scaleY(0.1); }
+        }
+        .doom-eyes-blink {
+            animation: doomEyesBlink 4.2s infinite;
+            transform-origin: center 54px;
+        }
+
+        @keyframes doomCapeWave {
+            0%, 100% { transform: skewX(0deg) scaleX(1); }
+            50% { transform: skewX(-2.5deg) scaleX(1.03); }
+        }
+        .doom-cape-wave {
+            animation: doomCapeWave 2.8s ease-in-out infinite;
+            transform-origin: 70px 72px;
+        }
+
+        @keyframes doomAuraPulse {
+            0%, 100% { opacity: 0.45; transform: scale(0.95); }
+            50% { opacity: 0.9; transform: scale(1.06); }
+        }
+        .doom-aura-pulse {
+            animation: doomAuraPulse 2.4s ease-in-out infinite;
+            transform-origin: center center;
+        }
+
+        /* Permitir seleção de texto apenas nos inputs do modal */
+        input, textarea {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* Barra de rolagem customizada dentro dos modais */
+        .modal-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.35);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="theme-doom">
+
+    <!-- Canvas de faíscas místicas verde esmeralda e partículas metálicas -->
+    <canvas id="particles-canvas"></canvas>
+    <div class="ambient-glow"></div>
+
+    <!-- Barra superior discreta com botão de personalizar (oculto quando ?view=invite) -->
+    <header id="top-header" class="fixed top-0 left-0 right-0 z-30 flex items-center justify-end px-4 py-3 pointer-events-none">
+        <div id="editor-trigger-wrapper" class="pointer-events-auto">
+            <button id="open-editor-btn" type="button" aria-label="Personalizar Convite"
+                class="glass-card px-3.5 py-2 rounded-full text-xs font-semibold text-slate-200 flex items-center gap-1.5 shadow-md hover:border-emerald-400/60 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>Personalizar</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Área Principal Interativa -->
+    <main id="play-area" class="relative z-10 w-full h-full flex flex-col items-center justify-center px-5 py-10">
+        <div id="invite-card" class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-8 text-center relative animate-pop-in overflow-hidden">
+            <!-- Linha metálica superior decorativa -->
+            <div class="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-emerald-400/70 to-transparent"></div>
+
+            <!-- Tag Superior Discreta -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold tracking-widest uppercase mb-5 border"
+                 style="background: var(--accent-pill); border-color: var(--accent-pill-border); color: #6ee7b7;">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>CONVOCAÇÃO ESPECIAL • MARVEL STUDIOS</span>
+            </div>
+
+            <!-- Emblema Central Temático SVG (Escudo/Máscara & Ingresso Doomsday) -->
+            <div class="w-24 h-24 mx-auto mb-5 rounded-2xl flex items-center justify-center relative animate-float border"
+                 style="background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(15, 23, 42, 0.7) 100%); border-color: rgba(16, 185, 129, 0.35); box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.25);">
+                <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="steelGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#f8fafc"/>
+                            <stop offset="50%" stop-color="#94a3b8"/>
+                            <stop offset="100%" stop-color="#475569"/>
+                        </linearGradient>
+                        <linearGradient id="emeraldGlow" x1="16" y1="16" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#34d399"/>
+                            <stop offset="100%" stop-color="#059669"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Anel Externo Estilo Vingadores / Escudo -->
+                    <circle cx="32" cy="32" r="25" stroke="url(#steelGrad)" stroke-width="2.5" stroke-opacity="0.85"/>
+                    <circle cx="32" cy="32" r="20" stroke="url(#emeraldGlow)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <!-- Capuz / Silhueta Estilizada -->
+                    <path d="M32 11C22.5 11 16 18.5 16 29C16 37.5 21.5 46.5 32 52C42.5 46.5 48 37.5 48 29C48 18.5 41.5 11 32 11Z" fill="#06160d" stroke="url(#steelGrad)" stroke-width="2"/>
+                    <!-- Placa Facial Metálica -->
+                    <path d="M22 26L32 23L42 26L40 41L32 46L24 41L22 26Z" fill="url(#steelGrad)" fill-opacity="0.18" stroke="url(#steelGrad)" stroke-width="1.6"/>
+                    <!-- Olhos Esmeralda Místicos -->
+                    <path d="M24.5 29.5L29.5 31L25 32.5Z" fill="#34d399"/>
+                    <path d="M39.5 29.5L34.5 31L39 32.5Z" fill="#34d399"/>
+                    <!-- Detalhe A / Cinema na base -->
+                    <path d="M28 40L32 34L36 40" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <!-- Título / Pergunta Principal -->
+            <h1 id="display-title" class="text-xl sm:text-2xl font-extrabold leading-snug tracking-tight mb-3 text-slate-50">
+                Você está sendo convidada para assistir Vingadores: Doutor Destino! 🎬
+            </h1>
+
+            <!-- Subtítulo / Mensagem leve para primeiro encontro -->
+            <p id="display-subtitle" class="text-sm sm:text-base font-normal leading-relaxed mb-5"
+               style="color: var(--text-secondary);">
+                Prometo pipoca garantida, ótimas teorias pós-créditos e uma boa companhia. O destino está chamando... e aí, topa?
+            </p>
+
+            <!-- Badge de detalhes rápidos (Data/Cinema se preenchidos) -->
+            <div id="display-details-badge" class="hidden mb-6 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-2xl text-xs font-semibold border"
+                 style="background: var(--accent-pill); border-color: var(--accent-pill-border); color: #a7f3d0;">
+                <i data-lucide="ticket" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                <span id="display-details-text"></span>
+            </div>
+
+            <!-- Container inicial dos botões -->
+            <div id="buttons-dock" class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-2 min-h-[116px] sm:min-h-[68px]">
+                <!-- Botão Aceitar -->
+                <button id="btn-yes" type="button"
+                    class="btn-yes-style px-7 py-3.5 rounded-2xl font-extrabold text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer z-20 min-w-[175px]">
+                    <span>Com certeza! 🍿</span>
+                </button>
+
+                <!-- Botão Fujão -->
+                <button id="btn-no" type="button"
+                    class="btn-no-style px-6 py-3.5 rounded-2xl font-semibold text-sm cursor-pointer z-20 min-w-[140px]">
+                    Ainda não 🤔
+                </button>
+            </div>
+
+            <!-- Dica divertida quando o botão foge -->
+            <p id="dodge-hint" class="mt-4 text-xs font-medium opacity-0 transition-opacity duration-300 h-4 text-emerald-400/90">
+            </p>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE CELEBRAÇÃO (AO CLICAR EM "COM CERTEZA! 🍿")                 -->
+    <!-- ===================================================================== -->
+    <div id="celebration-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 text-center relative animate-pop-in max-h-[92vh] overflow-y-auto modal-scroll">
+            <div class="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent"></div>
+
+            <div class="w-16 h-16 mx-auto mb-3.5 rounded-2xl flex items-center justify-center text-4xl border"
+                 style="background: var(--accent-pill); border-color: var(--accent-pill-border);">
+                🎬
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold mb-1.5 text-white">
+                Missão confirmada! 🎬🍿
+            </h2>
+
+            <p id="display-success-msg" class="text-sm font-medium leading-relaxed mb-4 text-slate-300">
+                "O destino não espera." Escolha uma data disponível na linha do tempo de Dezembro:
+            </p>
+
+            <!-- Resumo do Encontro (Ingresso Digital) -->
+            <div class="mb-4 p-3 rounded-2xl text-left text-xs space-y-1 border"
+                 style="background: rgba(5, 18, 11, 0.65); border-color: rgba(16, 185, 129, 0.25);">
+                <div class="flex items-center justify-between text-emerald-400 font-bold uppercase tracking-wider text-[10px] pb-1 border-b border-emerald-500/20">
+                    <span>🎟️ Passe VIP • Primeiro Encontro</span>
+                    <span>SALA IMAX / 3D</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-200 pt-0.5">
+                    <span class="text-slate-400">Filme:</span>
+                    <span class="font-bold text-white">Vingadores: Doutor Destino</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-200">
+                    <span class="text-slate-400">Cinema:</span>
+                    <span id="summary-cinema" class="font-semibold text-emerald-300">A definir</span>
+                </div>
+            </div>
+
+            <!-- Calendário Interativo de Dezembro de 2026 (Dias 18 a 24 liberados) -->
+            <div class="mb-4 p-3.5 rounded-2xl border text-center"
+                 style="background: rgba(6, 20, 13, 0.78); border-color: rgba(16, 185, 129, 0.3);">
+                <div class="flex items-center justify-between mb-2.5 px-1">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                        <span>Dezembro 2026</span>
+                    </span>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                        18 a 24 liberados
+                    </span>
+                </div>
+
+                <!-- Dias da Semana (Dezembro 2026 começa numa Terça-feira) -->
+                <div class="grid grid-cols-7 gap-1 text-[10px] font-bold text-slate-400 mb-1.5">
+                    <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+                </div>
+
+                <!-- Grade do Mês (gerada via JS) -->
+                <div id="calendar-days-grid" class="grid grid-cols-7 gap-1 text-xs"></div>
+
+                <!-- Seleção ou Sugestão de Horário -->
+                <div class="mt-3.5 pt-3 border-t border-emerald-500/20 text-left">
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2 text-center">
+                        Escolha ou sugira um horário:
+                    </label>
+                    <div class="grid grid-cols-3 gap-1.5 mb-2">
+                        <button type="button" data-time="16:30"
+                            class="time-pill py-1.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer text-slate-200">
+                            16:30
+                        </button>
+                        <button type="button" data-time="19:30"
+                            class="time-pill py-1.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer text-slate-200">
+                            19:30
+                        </button>
+                        <button type="button" data-time="21:15"
+                            class="time-pill py-1.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer text-slate-200">
+                            21:15
+                        </button>
+                    </div>
+                    <input id="custom-time-input" type="text" maxlength="35" placeholder="Ou digite outro horário (ex: Sábado às 18h)"
+                        class="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-emerald-500/30 text-xs text-emerald-100 placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+                </div>
+            </div>
+
+            <!-- Botão de Confirmar Data & Horário -->
+            <button id="confirm-combo-btn" type="button"
+                class="w-full py-4 px-6 rounded-2xl font-extrabold text-white text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 transition-transform active:scale-95 cursor-pointer"
+                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.45);">
+                <i data-lucide="ticket" class="w-5 h-5"></i>
+                <span>Confirmar Data & Gerar Passe ✅</span>
+            </button>
+
+            <button id="replay-confetti-btn" type="button"
+                class="mt-3 w-full py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-emerald-300 transition-colors cursor-pointer">
+                Mais faíscas místicas ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL FINAL: PARABÉNS + CARTOON ANIMADO DO DOUTOR DESTINO             -->
+    <!-- ===================================================================== -->
+    <div id="final-congrats-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-card w-full max-w-md rounded-3xl p-6 sm:p-7 text-center relative animate-pop-in max-h-[92vh] overflow-y-auto modal-scroll">
+            <div class="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent"></div>
+
+            <!-- Badge Superior -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase mb-3 border"
+                 style="background: var(--accent-pill); border-color: var(--accent-pill-border); color: #6ee7b7;">
+                <span>🎟️ INGRESSO & COMBO GARANTIDOS</span>
+            </div>
+
+            <!-- Cena Cartoon Animada do Doutor Destino (100% SVG inline responsivo para mobile) -->
+            <div class="w-40 h-40 mx-auto mb-3 relative flex items-center justify-center">
+                <!-- Brilho esmeralda de fundo -->
+                <div class="absolute inset-2 rounded-full doom-aura-pulse"
+                     style="background: radial-gradient(circle, rgba(16, 185, 129, 0.38) 0%, rgba(5, 150, 105, 0.08) 60%, transparent 75%);"></div>
+
+                <svg class="w-36 h-36 relative z-10 doom-cartoon-float overflow-visible" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="cartoonMetal" x1="45" y1="30" x2="95" y2="85" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#f8fafc"/>
+                            <stop offset="50%" stop-color="#94a3b8"/>
+                            <stop offset="100%" stop-color="#475569"/>
+                        </linearGradient>
+                        <linearGradient id="cartoonCloak" x1="30" y1="20" x2="110" y2="125" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#10b981"/>
+                            <stop offset="55%" stop-color="#047857"/>
+                            <stop offset="100%" stop-color="#064e3b"/>
+                        </linearGradient>
+                        <linearGradient id="vipTicketGold" x1="90" y1="65" x2="132" y2="95" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#fde047"/>
+                            <stop offset="100%" stop-color="#eab308"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Capa esvoaçante -->
+                    <path class="doom-cape-wave" d="M36 74C22 92 20 116 26 126H114C120 116 118 92 104 74H36Z" fill="url(#cartoonCloak)" stroke="#022c22" stroke-width="2.5"/>
+
+                    <!-- Corpo / Túnica Cartoon -->
+                    <rect x="44" y="74" width="52" height="48" rx="18" fill="#065f46" stroke="#022c22" stroke-width="2.5"/>
+                    <!-- Placa peitoral metálica -->
+                    <path d="M50 76H90L85 96H55L50 76Z" fill="url(#cartoonMetal)" stroke="#1e293b" stroke-width="2"/>
+                    <!-- Cinto e Fivela -->
+                    <rect x="44" y="102" width="52" height="8" rx="3" fill="#451a03"/>
+                    <rect x="64" y="100" width="12" height="12" rx="3" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+                    <!-- Broches dourados da capa -->
+                    <circle cx="48" cy="78" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+                    <circle cx="92" cy="78" r="5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+
+                    <!-- Capuz Verde Cartoon -->
+                    <path d="M70 16C45 16 34 36 36 62C37 72 46 78 70 78C94 78 103 72 104 62C106 36 95 16 70 16Z" fill="url(#cartoonCloak)" stroke="#022c22" stroke-width="2.5"/>
+                    <!-- Sombra interna do capuz -->
+                    <path d="M70 24C52 24 44 39 45 59C46 67 53 72 70 72C87 72 94 67 95 59C96 39 88 24 70 24Z" fill="#022c22"/>
+
+                    <!-- Máscara Metálica Cartoon -->
+                    <path d="M50 38C50 31 58 28 70 28C82 28 90 31 90 38L87 63C86 69 78 73 70 73C62 73 54 69 53 63L50 38Z" fill="url(#cartoonMetal)" stroke="#1e293b" stroke-width="2.2"/>
+                    <!-- Sobrancelhas metálicas expressivas -->
+                    <path d="M53 45L67 49" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M87 45L73 49" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- Olhos verdes brilhantes que piscam -->
+                    <g class="doom-eyes-blink">
+                        <ellipse cx="60" cy="53" rx="5" ry="3.5" fill="#34d399"/>
+                        <circle cx="60" cy="53" r="1.8" fill="#ecfdf5"/>
+                        <ellipse cx="80" cy="53" rx="5" ry="3.5" fill="#34d399"/>
+                        <circle cx="80" cy="53" r="1.8" fill="#ecfdf5"/>
+                    </g>
+
+                    <!-- Grade da boca cartoon -->
+                    <rect x="59" y="62" width="22" height="6" rx="3" fill="#1e293b"/>
+                    <line x1="64" y1="62" x2="64" y2="68" stroke="#94a3b8" stroke-width="1.3"/>
+                    <line x1="70" y1="62" x2="70" y2="68" stroke="#94a3b8" stroke-width="1.3"/>
+                    <line x1="76" y1="62" x2="76" y2="68" stroke="#94a3b8" stroke-width="1.3"/>
+
+                    <!-- Balde de Pipoca na mão esquerda -->
+                    <g transform="translate(14, 78) rotate(-8)">
+                        <path d="M4 14H28L25 38H7L4 14Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.8"/>
+                        <path d="M11 14L12 38M16 14V38M21 14L20 38" stroke="#ffffff" stroke-width="2.2"/>
+                        <!-- Pipocas fofinhas no topo -->
+                        <circle cx="9" cy="11" r="5" fill="#fef08a"/>
+                        <circle cx="16" cy="9" r="5.5" fill="#fde047"/>
+                        <circle cx="23" cy="11" r="5" fill="#fef9c3"/>
+                        <circle cx="13" cy="13" r="4" fill="#fef08a"/>
+                        <circle cx="20" cy="13" r="4" fill="#fde047"/>
+                    </g>
+                    <!-- Mão metálica segurando a pipoca -->
+                    <circle cx="38" cy="100" r="6.5" fill="url(#cartoonMetal)" stroke="#1e293b" stroke-width="1.8"/>
+
+                    <!-- Ingresso VIP Dourado na mão direita -->
+                    <g transform="translate(95, 72) rotate(12)">
+                        <rect x="0" y="0" width="32" height="18" rx="4" fill="url(#vipTicketGold)" stroke="#854d0e" stroke-width="1.8"/>
+                        <line x1="9" y1="2" x2="9" y2="16" stroke="#854d0e" stroke-width="1.2" stroke-dasharray="2 2"/>
+                        <text x="13" y="12" fill="#713f12" font-size="7.5" font-weight="900" font-family="sans-serif">VIP</text>
+                    </g>
+                    <!-- Mão metálica segurando o ingresso -->
+                    <circle cx="101" cy="94" r="6.5" fill="url(#cartoonMetal)" stroke="#1e293b" stroke-width="1.8"/>
+
+                    <!-- Faíscas mágicas ao redor -->
+                    <circle cx="22" cy="40" r="2.5" fill="#34d399"/>
+                    <circle cx="118" cy="44" r="3" fill="#6ee7b7"/>
+                    <circle cx="114" cy="112" r="2" fill="#fde047"/>
+                </svg>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-extrabold mb-2 text-white leading-tight">
+                Parabéns, você garantiu um ótimo encontro! 🎉
+            </h2>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                Até o Doutor Destino aprovou essa escolha! Agora é só enviar a confirmação para fechar os últimos detalhes.
+            </p>
+
+            <!-- Resumo Final Consolidado -->
+            <div class="mb-5 p-3.5 rounded-2xl text-left text-xs space-y-1.5 border"
+                 style="background: rgba(5, 18, 11, 0.72); border-color: rgba(16, 185, 129, 0.35);">
+                <div class="flex items-center justify-between text-emerald-400 font-bold uppercase tracking-wider text-[10px] pb-1 border-b border-emerald-500/20">
+                    <span>✅ RESUMO OFICIAL</span>
+                    <span>VINGADORES</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-200 pt-0.5">
+                    <span class="text-slate-400">Data Escolhida:</span>
+                    <span id="final-summary-date" class="font-bold text-emerald-300">19 de Dezembro (Sáb)</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-200">
+                    <span class="text-slate-400">Horário:</span>
+                    <span id="final-summary-time" class="font-semibold text-white">19:30</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-200">
+                    <span class="text-slate-400">Cinema:</span>
+                    <span id="final-summary-cinema" class="font-semibold text-white">A definir</span>
+                </div>
+            </div>
+
+            <!-- Botão Final de WhatsApp -->
+            <button id="whatsapp-btn" type="button"
+                class="w-full py-4 px-6 rounded-2xl font-extrabold text-white text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 transition-transform active:scale-95 cursor-pointer"
+                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.45);">
+                <i data-lucide="send" class="w-5 h-5"></i>
+                <span>Enviar confirmação no WhatsApp</span>
+            </button>
+
+            <button id="back-to-combo-btn" type="button"
+                class="mt-3 w-full py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-emerald-300 transition-colors cursor-pointer">
+                ← Alterar data ou horário
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE PERSONALIZAÇÃO & GERADOR DE LINK                             -->
+    <!-- ===================================================================== -->
+    <div id="editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="bg-slate-900 border border-slate-700/80 text-slate-100 w-full max-w-lg rounded-3xl p-6 sm:p-7 shadow-2xl relative animate-pop-in max-h-[92vh] overflow-y-auto modal-scroll">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">🎬</span>
+                    <h2 class="text-lg font-extrabold text-white">Configurar Convite do Cinema</h2>
+                </div>
+                <button id="close-editor-btn" type="button" aria-label="Fechar"
+                    class="p-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="customizer-form" class="space-y-4">
+                <!-- Variações de Tema Escuro -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                        Paleta Cinematográfica
+                    </label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-theme-select="doom"
+                            class="theme-option p-2.5 rounded-2xl border border-emerald-500/50 bg-emerald-950/70 text-emerald-200 text-xs font-bold flex flex-col items-center gap-1 cursor-pointer">
+                            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shadow-sm shadow-emerald-400"></span>
+                            <span>Doutor Destino</span>
+                        </button>
+                        <button type="button" data-theme-select="steel"
+                            class="theme-option p-2.5 rounded-2xl border border-slate-600 bg-slate-800/80 text-slate-200 text-xs font-bold flex flex-col items-center gap-1 cursor-pointer">
+                            <span class="w-3.5 h-3.5 rounded-full bg-slate-400"></span>
+                            <span>Preto & Prata</span>
+                        </button>
+                        <button type="button" data-theme-select="mystic"
+                            class="theme-option p-2.5 rounded-2xl border border-teal-600/50 bg-teal-950/70 text-teal-200 text-xs font-bold flex flex-col items-center gap-1 cursor-pointer">
+                            <span class="w-3.5 h-3.5 rounded-full bg-green-400"></span>
+                            <span>Verde Místico</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Título Principal -->
+                <div>
+                    <label for="input-title" class="block text-xs font-bold text-slate-300 mb-1">Título do Convite</label>
+                    <input id="input-title" type="text" maxlength="110"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <!-- Subtítulo -->
+                <div>
+                    <label for="input-subtitle" class="block text-xs font-bold text-slate-300 mb-1">Texto Complementar</label>
+                    <textarea id="input-subtitle" rows="2" maxlength="200"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-emerald-500 resize-none"></textarea>
+                </div>
+
+                <!-- Data/Horário e Cinema -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-datetime" class="block text-xs font-bold text-slate-300 mb-1">Data / Horário</label>
+                        <input id="input-datetime" type="text" maxlength="55" placeholder="Ex: Sábado às 19h30"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="input-cinema" class="block text-xs font-bold text-slate-300 mb-1">Cinema / Local</label>
+                        <input id="input-cinema" type="text" maxlength="55" placeholder="Ex: Cinemark Shopping"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <!-- WhatsApp -->
+                <div>
+                    <label for="input-whatsapp" class="block text-xs font-bold text-slate-300 mb-1">Seu WhatsApp com DDD (para receber a resposta)</label>
+                    <input id="input-whatsapp" type="tel" maxlength="20" placeholder="Ex: 11999999999"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-white text-sm font-medium focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <!-- Botões de Ação do Editor -->
+                <div class="pt-2 flex flex-col gap-2.5">
+                    <button id="generate-link-btn" type="button"
+                        class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-950 flex items-center justify-center gap-2 hover:brightness-110 active:scale-98 transition-all cursor-pointer">
+                        <i data-lucide="link" class="w-4 h-4"></i>
+                        <span>Copiar Link Compartilhável</span>
+                    </button>
+
+                    <p class="text-[11px] text-slate-400 text-center">
+                        O link gerado já oculta o botão "Personalizar" automaticamente para a pessoa convidada.
+                    </p>
+
+                    <!-- Caixa com link gerado para visualização/cópia manual -->
+                    <div id="share-link-box" class="hidden p-3 rounded-2xl bg-emerald-950/60 border border-emerald-500/40">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold text-emerald-300 flex items-center gap-1">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                                Link pronto para enviar:
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input id="generated-url-input" type="text" readonly
+                                class="w-full bg-slate-950 px-2.5 py-1.5 rounded-lg border border-emerald-500/30 text-xs text-emerald-200 font-mono focus:outline-none">
+                            <button id="copy-again-btn" type="button"
+                                class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0 hover:bg-emerald-500 cursor-pointer">
+                                Copiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast de feedback discreto (substitui alert) -->
+    <div id="toast-msg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div class="bg-slate-900 border border-emerald-500/40 text-white px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2">
+            <span id="toast-icon">🟢</span>
+            <span id="toast-text">Link copiado!</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. CONFIGURAÇÃO E ESTADO DO CONVITE (VINGADORES: DOUTOR DESTINO)
+        // =========================================================================
+        const defaultConfig = {
+            theme: 'doom',
+            title: 'Você está sendo convidada para assistir Vingadores: Doutor Destino! 🎬',
+            subtitle: 'Prometo pipoca garantida, ótimas teorias pós-créditos e uma boa companhia. O destino está chamando... e aí, topa?',
+            dateTime: 'A combinar',
+            cinema: 'A definir',
+            whatsapp: ''
+        };
+
+        let currentConfig = { ...defaultConfig };
+        let isInviteViewOnly = false;
+        let selectedDay = 19; // Sábado, 19 de Dezembro de 2026
+        let selectedTime = '19:30';
+
+        const weekDayNamesDec2026 = {
+            18: 'Sexta-feira',
+            19: 'Sábado',
+            20: 'Domingo',
+            21: 'Segunda-feira',
+            22: 'Terça-feira',
+            23: 'Quarta-feira',
+            24: 'Quinta-feira'
+        };
+
+        // Frases leves e temáticas para o botão fujão
+        const noButtonPhrases = [
+            "O Doutor Destino não aprova isso 👀",
+            "Sem spoiler, só vai! 🎬",
+            "Nem o multiverso deixa 🌀",
+            "Pipoca por minha conta! 🍿",
+            "Clica no verde! 🟢",
+            "Esse botão foi bloqueado 🛡️",
+            "Tentativa negada pela TVA ⏳",
+            "Vai perder a cena pós-créditos? 😱"
+        ];
+
+        let dodgeCount = 0;
+        let yesScale = 1;
+        let isNoFloating = false;
+        let lastDodgeTimestamp = 0;
+
+        // =========================================================================
+        // 2. CODIFICAÇÃO E DECODIFICAÇÃO NA URL (COM &view=invite)
+        // =========================================================================
+        function encodeConfigToURL(config) {
+            try {
+                const payload = {
+                    th: config.theme,
+                    ti: config.title,
+                    su: config.subtitle,
+                    dt: config.dateTime,
+                    cn: config.cinema,
+                    wa: config.whatsapp
+                };
+                const jsonStr = JSON.stringify(payload);
+                const base64 = btoa(unescape(encodeURIComponent(jsonStr)))
+                    .replace(/\+/g, '-')
+                    .replace(/\//g, '_')
+                    .replace(/=+$/, '');
+
+                const url = new URL(window.location.href.split('?')[0].split('#')[0]);
+                url.searchParams.set('c', base64);
+                url.searchParams.set('view', 'invite');
+                return url.toString();
+            } catch (e) {
+                console.error("Erro ao gerar URL:", e);
+                return window.location.href;
+            }
+        }
+
+        function loadConfigFromURL() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                isInviteViewOnly = params.get('view') === 'invite';
+
+                const encoded = params.get('c');
+                if (!encoded) return;
+
+                let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+                while (base64.length % 4) base64 += '=';
+
+                const jsonStr = decodeURIComponent(escape(atob(base64)));
+                const parsed = JSON.parse(jsonStr);
+
+                currentConfig = {
+                    theme: parsed.th || defaultConfig.theme,
+                    title: parsed.ti || defaultConfig.title,
+                    subtitle: parsed.su || defaultConfig.subtitle,
+                    dateTime: parsed.dt || defaultConfig.dateTime,
+                    cinema: parsed.cn || defaultConfig.cinema,
+                    whatsapp: parsed.wa || ''
+                };
+            } catch (e) {
+                console.warn("Parâmetros inválidos na URL, usando padrão.", e);
+            }
+        }
+
+        // =========================================================================
+        // 3. ATUALIZAÇÃO DA INTERFACE VISUAL
+        // =========================================================================
+        function applyConfigToUI() {
+            // Tema escuro selecionado
+            document.body.classList.remove('theme-doom', 'theme-steel', 'theme-mystic');
+            document.body.classList.add(`theme-${currentConfig.theme}`);
+
+            // Textos principais
+            document.getElementById('display-title').textContent = currentConfig.title;
+            document.getElementById('display-subtitle').textContent = currentConfig.subtitle;
+
+            // Resumo no modal de confirmação
+            const dtText = currentConfig.dateTime && currentConfig.dateTime.trim() !== '' ? currentConfig.dateTime.trim() : 'A combinar';
+            const cnText = currentConfig.cinema && currentConfig.cinema.trim() !== '' ? currentConfig.cinema.trim() : 'A definir';
+
+            document.getElementById('summary-cinema').textContent = cnText;
+
+            // Badge na tela inicial se data ou cinema já foram definidos
+            const detailsBadge = document.getElementById('display-details-badge');
+            const detailsText = document.getElementById('display-details-text');
+            const hasCustomDate = dtText.toLowerCase() !== 'a combinar';
+            const hasCustomCinema = cnText.toLowerCase() !== 'a definir';
+
+            if (hasCustomDate || hasCustomCinema) {
+                const parts = [];
+                if (hasCustomDate) parts.push(dtText);
+                if (hasCustomCinema) parts.push(cnText);
+                detailsText.textContent = parts.join(' • ');
+                detailsBadge.classList.remove('hidden');
+            } else {
+                detailsBadge.classList.add('hidden');
+            }
+
+            // Oculta o botão de personalizar se a URL tiver ?view=invite
+            const editorTriggerWrapper = document.getElementById('editor-trigger-wrapper');
+            if (isInviteViewOnly) {
+                editorTriggerWrapper.classList.add('hidden');
+            } else {
+                editorTriggerWrapper.classList.remove('hidden');
+            }
+
+            renderDecemberCalendar();
+            updateTimePillsStyle();
+        }
+
+        function renderDecemberCalendar() {
+            const grid = document.getElementById('calendar-days-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            // Dezembro de 2026 começa numa Terça-feira (índice 2: Dom=0, Seg=1, Ter=2)
+            const firstWeekday = 2;
+            const totalDays = 31;
+
+            for (let i = 0; i < firstWeekday; i++) {
+                const emptyCell = document.createElement('div');
+                grid.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= totalDays; day++) {
+                const isAvailable = day >= 18 && day <= 24;
+                const isSelected = day === selectedDay;
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.textContent = day;
+
+                if (isAvailable) {
+                    cell.className = 'py-1.5 rounded-lg font-extrabold transition-all cursor-pointer relative';
+                    if (isSelected) {
+                        cell.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                        cell.style.color = '#ffffff';
+                        cell.style.boxShadow = '0 0 12px rgba(16, 185, 129, 0.55)';
+                        cell.style.transform = 'scale(1.08)';
+                    } else {
+                        cell.style.background = 'rgba(16, 185, 129, 0.16)';
+                        cell.style.color = '#6ee7b7';
+                        cell.style.border = '1px solid rgba(16, 185, 129, 0.35)';
+                    }
+                    cell.addEventListener('click', () => {
+                        selectedDay = day;
+                        renderDecemberCalendar();
+                    });
+                } else {
+                    cell.disabled = true;
+                    cell.className = 'py-1.5 rounded-lg text-slate-600/60 cursor-not-allowed font-medium';
+                }
+
+                grid.appendChild(cell);
+            }
+        }
+
+        function updateTimePillsStyle() {
+            const customVal = (document.getElementById('custom-time-input')?.value || '').trim();
+            const pills = document.querySelectorAll('.time-pill');
+            pills.forEach(pill => {
+                const isSelected = !customVal && pill.dataset.time === selectedTime;
+                if (isSelected) {
+                    pill.style.borderColor = '#10b981';
+                    pill.style.background = 'rgba(16, 185, 129, 0.25)';
+                    pill.style.color = '#ffffff';
+                    pill.style.boxShadow = '0 0 12px rgba(16, 185, 129, 0.28)';
+                } else {
+                    pill.style.borderColor = 'rgba(148, 163, 184, 0.25)';
+                    pill.style.background = 'rgba(15, 23, 42, 0.5)';
+                    pill.style.color = '#cbd5e1';
+                    pill.style.boxShadow = 'none';
+                }
+            });
+        }
+
+        // =========================================================================
+        // 4. LÓGICA DO BOTÃO FUJÃO (MOBILE & DESKTOP)
+        // =========================================================================
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        const dodgeHint = document.getElementById('dodge-hint');
+
+        function moveNoButtonAway(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            // Evita contagem dupla no celular quando touchstart e mouseover/click disparam juntos
+            const now = Date.now();
+            if (now - lastDodgeTimestamp < 220) {
+                return;
+            }
+            lastDodgeTimestamp = now;
+
+            if (!isNoFloating) {
+                const rect = btnNo.getBoundingClientRect();
+                btnNo.style.position = 'fixed';
+                btnNo.style.left = `${rect.left}px`;
+                btnNo.style.top = `${rect.top}px`;
+                btnNo.style.margin = '0';
+                btnNo.style.zIndex = '35';
+                document.body.appendChild(btnNo);
+                isNoFloating = true;
+            }
+
+            const phrase = noButtonPhrases[dodgeCount % noButtonPhrases.length];
+            btnNo.textContent = phrase;
+            dodgeCount++;
+
+            dodgeHint.textContent = `Tentativas bloqueadas pelo Destino: ${dodgeCount} 🛡️`;
+            dodgeHint.style.opacity = '1';
+
+            yesScale = Math.min(1.48, 1 + dodgeCount * 0.06);
+            btnYes.style.transform = `scale(${yesScale})`;
+
+            const btnWidth = btnNo.offsetWidth || 165;
+            const btnHeight = btnNo.offsetHeight || 48;
+            const margin = 16;
+            const topSafeZone = 64;
+
+            const maxX = Math.max(margin, window.innerWidth - btnWidth - margin);
+            const maxY = Math.max(topSafeZone, window.innerHeight - btnHeight - margin);
+
+            const yesRect = btnYes.getBoundingClientRect();
+
+            let nextX = margin;
+            let nextY = topSafeZone;
+            let attempts = 0;
+
+            do {
+                nextX = Math.floor(Math.random() * (maxX - margin + 1)) + margin;
+                nextY = Math.floor(Math.random() * (maxY - topSafeZone + 1)) + topSafeZone;
+                attempts++;
+            } while (
+                attempts < 15 &&
+                nextX < yesRect.right + 14 &&
+                nextX + btnWidth > yesRect.left - 14 &&
+                nextY < yesRect.bottom + 14 &&
+                nextY + btnHeight > yesRect.top - 14
+            );
+
+            btnNo.style.left = `${nextX}px`;
+            btnNo.style.top = `${nextY}px`;
+
+            if (navigator.vibrate) {
+                try { navigator.vibrate(25); } catch (_) {}
+            }
+        }
+
+        btnNo.addEventListener('touchstart', moveNoButtonAway, { passive: false });
+        btnNo.addEventListener('mouseover', moveNoButtonAway);
+        btnNo.addEventListener('click', moveNoButtonAway);
+
+        // =========================================================================
+        // 5. CELEBRAÇÃO (VERDE ESMERALDA, PRATA E DOURADO) & WHATSAPP
+        // =========================================================================
+        const celebrationModal = document.getElementById('celebration-modal');
+
+        function fireCelebrationConfetti() {
+            if (typeof confetti !== 'function') return;
+
+            // Tons de verde esmeralda, prata metálico e dourado
+            const colors = ['#10b981', '#34d399', '#cbd5e1', '#f8fafc', '#fbbf24'];
+            confetti({
+                particleCount: 85,
+                spread: 75,
+                origin: { y: 0.6 },
+                colors
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 45,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors
+                });
+                confetti({
+                    particleCount: 45,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors
+                });
+            }, 250);
+        }
+
+        btnYes.addEventListener('click', () => {
+            if (navigator.vibrate) {
+                try { navigator.vibrate([40, 30, 70]); } catch (_) {}
+            }
+            if (isNoFloating) {
+                btnNo.style.display = 'none';
+            }
+            fireCelebrationConfetti();
+            celebrationModal.classList.remove('hidden');
+            celebrationModal.classList.add('flex');
+        });
+
+        document.getElementById('replay-confetti-btn').addEventListener('click', fireCelebrationConfetti);
+
+        document.querySelectorAll('.time-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                selectedTime = pill.dataset.time;
+                const customInput = document.getElementById('custom-time-input');
+                if (customInput) customInput.value = '';
+                updateTimePillsStyle();
+            });
+        });
+
+        const customTimeInput = document.getElementById('custom-time-input');
+        if (customTimeInput) {
+            customTimeInput.addEventListener('input', () => {
+                updateTimePillsStyle();
+            });
+        }
+
+        function getFormattedSelectedDate() {
+            const weekName = weekDayNamesDec2026[selectedDay] || '';
+            return `${selectedDay} de Dezembro (${weekName})`;
+        }
+
+        function getFinalTimeText() {
+            const customVal = (document.getElementById('custom-time-input')?.value || '').trim();
+            return customVal !== '' ? customVal : selectedTime;
+        }
+
+        // Avança do calendário para a tela final de Parabéns com o Doutor Destino Cartoon
+        const finalCongratsModal = document.getElementById('final-congrats-modal');
+        document.getElementById('confirm-combo-btn').addEventListener('click', () => {
+            const cnText = currentConfig.cinema && currentConfig.cinema.trim() !== '' ? currentConfig.cinema.trim() : 'A definir';
+
+            document.getElementById('final-summary-date').textContent = getFormattedSelectedDate();
+            document.getElementById('final-summary-time').textContent = getFinalTimeText();
+            document.getElementById('final-summary-cinema').textContent = cnText;
+
+            celebrationModal.classList.add('hidden');
+            celebrationModal.classList.remove('flex');
+
+            finalCongratsModal.classList.remove('hidden');
+            finalCongratsModal.classList.add('flex');
+
+            fireCelebrationConfetti();
+            if (navigator.vibrate) {
+                try { navigator.vibrate([50, 40, 80]); } catch (_) {}
+            }
+        });
+
+        document.getElementById('back-to-combo-btn').addEventListener('click', () => {
+            finalCongratsModal.classList.add('hidden');
+            finalCongratsModal.classList.remove('flex');
+
+            celebrationModal.classList.remove('hidden');
+            celebrationModal.classList.add('flex');
+        });
+
+        // Envio para WhatsApp com data e horário escolhidos no calendário
+        document.getElementById('whatsapp-btn').addEventListener('click', () => {
+            const chosenDate = getFormattedSelectedDate();
+            const chosenTime = getFinalTimeText();
+            const cnText = currentConfig.cinema && currentConfig.cinema.toLowerCase() !== 'a definir'
+                ? `\n📍 Cinema: ${currentConfig.cinema}`
+                : '';
+
+            const message = `Oi! Convite aceito para assistir Vingadores: Doutor Destino 🎬🍿\n🗓️ Data escolhida: *${chosenDate}*\n⏰ Horário: *${chosenTime}*${cnText}`;
+            const encodedMsg = encodeURIComponent(message);
+
+            const cleanPhone = (currentConfig.whatsapp || '').replace(/\D/g, '');
+            let waUrl = '';
+
+            if (cleanPhone.length >= 10) {
+                const fullPhone = cleanPhone.startsWith('55') ? cleanPhone : `55${cleanPhone}`;
+                waUrl = `https://wa.me/${fullPhone}?text=${encodedMsg}`;
+            } else {
+                waUrl = `https://api.whatsapp.com/send?text=${encodedMsg}`;
+            }
+
+            window.open(waUrl, '_blank');
+        });
+
+        // =========================================================================
+        // 6. PAINEL DE PERSONALIZAÇÃO E CÓPIA DO LINK
+        // =========================================================================
+        const editorModal = document.getElementById('editor-modal');
+        const inputTitle = document.getElementById('input-title');
+        const inputSubtitle = document.getElementById('input-subtitle');
+        const inputDateTime = document.getElementById('input-datetime');
+        const inputCinema = document.getElementById('input-cinema');
+        const inputWhatsapp = document.getElementById('input-whatsapp');
+        let editorSelectedTheme = currentConfig.theme;
+
+        function highlightThemeOption(themeName) {
+            editorSelectedTheme = themeName;
+            document.querySelectorAll('.theme-option').forEach(btn => {
+                if (btn.dataset.themeSelect === themeName) {
+                    btn.classList.add('ring-2', 'ring-emerald-400', 'ring-offset-2', 'ring-offset-slate-900');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-emerald-400', 'ring-offset-2', 'ring-offset-slate-900');
+                }
+            });
+        }
+
+        document.querySelectorAll('.theme-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                highlightThemeOption(btn.dataset.themeSelect);
+            });
+        });
+
+        document.getElementById('open-editor-btn').addEventListener('click', () => {
+            inputTitle.value = currentConfig.title;
+            inputSubtitle.value = currentConfig.subtitle;
+            inputDateTime.value = currentConfig.dateTime === 'A combinar' ? '' : currentConfig.dateTime;
+            inputCinema.value = currentConfig.cinema === 'A definir' ? '' : currentConfig.cinema;
+            inputWhatsapp.value = currentConfig.whatsapp;
+            highlightThemeOption(currentConfig.theme);
+
+            editorModal.classList.remove('hidden');
+            editorModal.classList.add('flex');
+        });
+
+        document.getElementById('close-editor-btn').addEventListener('click', () => {
+            editorModal.classList.add('hidden');
+            editorModal.classList.remove('flex');
+        });
+
+        function showToast(text, icon = '🟢') {
+            const toast = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = text;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 3000);
+        }
+
+        function copyTextFallback(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Link copiado! Já está no modo convite limpo 🎬');
+            } catch (err) {
+                showToast('Link gerado! Copie na caixa abaixo.', '🔗');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        document.getElementById('generate-link-btn').addEventListener('click', () => {
+            currentConfig = {
+                theme: editorSelectedTheme,
+                title: inputTitle.value.trim() || defaultConfig.title,
+                subtitle: inputSubtitle.value.trim() || defaultConfig.subtitle,
+                dateTime: inputDateTime.value.trim() || 'A combinar',
+                cinema: inputCinema.value.trim() || 'A definir',
+                whatsapp: inputWhatsapp.value.trim()
+            };
+
+            applyConfigToUI();
+
+            // Reseta o botão fujão para visualização limpa após editar
+            if (isNoFloating) {
+                const dock = document.getElementById('buttons-dock');
+                btnNo.style.position = '';
+                btnNo.style.left = '';
+                btnNo.style.top = '';
+                btnNo.style.display = '';
+                btnNo.textContent = 'Ainda não 🤔';
+                dock.appendChild(btnNo);
+                isNoFloating = false;
+                dodgeCount = 0;
+                yesScale = 1;
+                btnYes.style.transform = 'scale(1)';
+                dodgeHint.style.opacity = '0';
+            }
+
+            const shareUrl = encodeConfigToURL(currentConfig);
+            const urlInput = document.getElementById('generated-url-input');
+            const shareBox = document.getElementById('share-link-box');
+
+            urlInput.value = shareUrl;
+            shareBox.classList.remove('hidden');
+
+            copyTextFallback(shareUrl);
+        });
+
+        document.getElementById('copy-again-btn').addEventListener('click', () => {
+            const urlInput = document.getElementById('generated-url-input');
+            copyTextFallback(urlInput.value);
+        });
+
+        // =========================================================================
+        // 7. FAÍSCAS MÍSTICAS VERDE ESMERALDA & PARTÍCULAS METÁLICAS (CANVAS)
+        // =========================================================================
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(42, Math.floor(window.innerWidth / 12));
+            for (let i = 0; i < count; i++) {
+                const isMetallic = i % 4 === 0;
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: isMetallic ? Math.random() * 1.8 + 0.8 : Math.random() * 2.4 + 1,
+                    speedY: Math.random() * 0.7 + 0.2,
+                    speedX: (Math.random() - 0.5) * 0.35,
+                    opacity: Math.random() * 0.65 + 0.2,
+                    isMetallic,
+                    pulsePhase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.y -= p.speedY;
+                p.pulsePhase += 0.03;
+                p.x += Math.sin(p.pulsePhase) * 0.3 + p.speedX;
+
+                if (p.y < -15) {
+                    p.y = canvas.height + 15;
+                    p.x = Math.random() * canvas.width;
+                }
+
+                const dynamicAlpha = p.opacity * (0.65 + 0.35 * Math.sin(p.pulsePhase));
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+
+                if (p.isMetallic) {
+                    ctx.fillStyle = `rgba(203, 213, 225, ${dynamicAlpha})`;
+                    ctx.shadowBlur = 4;
+                    ctx.shadowColor = 'rgba(255, 255, 255, 0.4)';
+                } else {
+                    const emeraldTone = currentConfig.theme === 'steel' ? '52, 211, 153' : '16, 185, 129';
+                    ctx.fillStyle = `rgba(${emeraldTone}, ${dynamicAlpha})`;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = 'rgba(16, 185, 129, 0.8)';
+                }
+
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            });
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            if (isNoFloating) {
+                const maxX = window.innerWidth - btnNo.offsetWidth - 16;
+                const maxY = window.innerHeight - btnNo.offsetHeight - 16;
+                const currentLeft = parseFloat(btnNo.style.left) || 20;
+                const currentTop = parseFloat(btnNo.style.top) || 80;
+                btnNo.style.left = `${Math.max(16, Math.min(currentLeft, maxX))}px`;
+                btnNo.style.top = `${Math.max(64, Math.min(currentTop, maxY))}px`;
+            }
+        });
+
+        // =========================================================================
+        // 8. INICIALIZAÇÃO
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadConfigFromURL();
+            applyConfigToUI();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+            resizeCanvas();
+            initParticles();
+            animateParticles();
+        });
+    </script>
+</body>
+</html>
