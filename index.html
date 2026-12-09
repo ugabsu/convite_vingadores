@@ -11,9 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Canvas Confetti para celebração -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <style>
         /* Tema Padrão: Verde Doutor Destino (Doomsday) */
@@ -765,25 +765,33 @@
                 isAdminMode = params.get('editar') === '1' || params.get('admin') === '1';
 
                 const encoded = params.get('c');
-                if (!encoded) return;
+                // Limita tamanho da payload na URL para evitar abuso/travamento
+                if (!encoded || encoded.length > 2048) return;
 
                 let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
                 while (base64.length % 4) base64 += '=';
 
                 const jsonStr = decodeURIComponent(escape(atob(base64)));
                 const parsed = JSON.parse(jsonStr);
+                if (!parsed || typeof parsed !== 'object') return;
+
+                const allowedThemes = ['doom', 'steel', 'mystic'];
+                const safeTheme = allowedThemes.includes(parsed.th) ? parsed.th : defaultConfig.theme;
 
                 const parsedDay = parseInt(parsed.sd, 10);
                 const validDay = (parsedDay >= 18 && parsedDay <= 24) ? parsedDay : defaultConfig.suggestedDay;
 
+                const sanitizeStr = (val, fallback, maxLen) =>
+                    typeof val === 'string' && val.trim() !== '' ? val.trim().slice(0, maxLen) : fallback;
+
                 currentConfig = {
-                    theme: parsed.th || defaultConfig.theme,
-                    title: parsed.ti || defaultConfig.title,
-                    subtitle: parsed.su || defaultConfig.subtitle,
+                    theme: safeTheme,
+                    title: sanitizeStr(parsed.ti, defaultConfig.title, 110),
+                    subtitle: sanitizeStr(parsed.su, defaultConfig.subtitle, 200),
                     suggestedDay: validDay,
-                    suggestedTime: parsed.st || defaultConfig.suggestedTime,
-                    cinema: parsed.cn || defaultConfig.cinema,
-                    whatsapp: parsed.wa || ''
+                    suggestedTime: sanitizeStr(parsed.st, defaultConfig.suggestedTime, 35),
+                    cinema: sanitizeStr(parsed.cn, defaultConfig.cinema, 55),
+                    whatsapp: typeof parsed.wa === 'string' ? parsed.wa.replace(/\D/g, '').slice(0, 15) : ''
                 };
 
                 selectedDay = currentConfig.suggestedDay;
@@ -1583,17 +1591,17 @@
             const message = buildWhatsAppConfirmationMessage();
             const encodedMsg = encodeURIComponent(message);
 
-            const cleanPhone = (currentConfig.whatsapp || '').replace(/\D/g, '');
+            const cleanPhone = (currentConfig.whatsapp || '').replace(/\D/g, '').slice(0, 15);
             let waUrl = '';
 
-            if (cleanPhone.length >= 10) {
+            if (cleanPhone.length >= 10 && cleanPhone.length <= 15) {
                 const fullPhone = cleanPhone.startsWith('55') ? cleanPhone : `55${cleanPhone}`;
                 waUrl = `https://wa.me/${fullPhone}?text=${encodedMsg}`;
             } else {
                 waUrl = `https://api.whatsapp.com/send?text=${encodedMsg}`;
             }
 
-            window.open(waUrl, '_blank');
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
         });
 
         // =========================================================================
